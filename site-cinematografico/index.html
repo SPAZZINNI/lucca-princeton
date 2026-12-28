@@ -40,13 +40,50 @@ footer{background:#060d17;border-top:1px solid #ffffff21;padding:34px 0;color:#a
 .reveal{opacity:1;transform:none}@media(prefers-reduced-motion:no-preference){.reveal{opacity:0;transform:translateY(26px);transition:opacity .75s ease,transform .75s ease}.reveal.visible{opacity:1;transform:none}}
 @media(max-width:950px){.menu{display:none}.two,.media-layout{grid-template-columns:1fr}.timeline-item{grid-template-columns:100px 1fr}.timeline-item p{grid-column:2}.grid-four{grid-template-columns:1fr 1fr}.hero:before{background:linear-gradient(90deg,#050b14e6,#07111b94),linear-gradient(0deg,#07101efc,transparent 65%)}}
 @media(max-width:650px){section{padding:72px 0}.wrap{width:calc(100% - 36px)}.hero-content{padding:140px 0 75px}.hero h1{font-size:clamp(3.8rem,17vw,6.6rem)}.hero-stat{margin-top:40px;gap:10px 18px}.scroll-label{display:none}.timeline-item{grid-template-columns:1fr;gap:10px}.timeline-item p{grid-column:auto}.grid-four{grid-template-columns:1fr}.metrics strong{font-size:28px}.metrics div{padding:16px 8px}.support-card{padding:24px}.navbtn{font-size:10px;padding:9px}.logo{font-size:17px}}
+
+/* EDIÇÃO CINEMATOGRÁFICA V11 */
+:root{--film-gold:#e9ca8b}
+body{background:#050a12}
+.cinema-progress{position:fixed;left:0;top:0;height:3px;background:linear-gradient(90deg,#8c6132,#ffe3a3);width:0;z-index:45;pointer-events:none}
+.cinema-grain{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.085;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.67' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");mix-blend-mode:screen}
+.cinema-letterbox{position:absolute;left:0;right:0;height:18px;background:#020407;z-index:2;pointer-events:none}.cinema-letterbox.top{top:0}.cinema-letterbox.bottom{bottom:0}
+.cinema-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:24px}
+.cinema-icon{border:1px solid #e5c78988;background:#071220bb;color:#f6e8c5;border-radius:60px;min-height:40px;padding:7px 15px;cursor:pointer;font-size:12px;letter-spacing:.04em}
+.cinema-icon:hover{background:#23374c}.cinema-icon[aria-pressed="true"]{border-color:var(--gold);background:#e4c58e;color:#101927}
+.cinema-note{font-size:11px;color:#d3dbe4}
+.cinema-divider{height:110px;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at center,#1a3149 0,#081222 65%);border-top:1px solid #d8b6752b;border-bottom:1px solid #d8b6752b;position:relative;overflow:hidden}
+.cinema-divider span{font:italic 22px Georgia,serif;color:#e6c98f;letter-spacing:.07em}.cinema-divider:before,.cinema-divider:after{content:"";position:absolute;width:28%;top:50%;height:1px;background:linear-gradient(90deg,transparent,#d5b47770)}.cinema-divider:before{left:0}.cinema-divider:after{right:0;transform:rotate(180deg)}
+.scene-nav{padding:48px 0 40px;background:linear-gradient(180deg,#081321,#101c2b);border-bottom:1px solid #b99d7155}
+.scene-header{display:flex;justify-content:space-between;gap:22px;align-items:end;margin-bottom:24px}.scene-header h2{font-size:clamp(29px,4vw,46px)}.scene-header p{color:var(--mute);max-width:480px;font-size:13px}
+.scene-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.scene-tile{background:#101f31;position:relative;border:1px solid #c0a36a66;overflow:hidden;cursor:pointer;text-align:left;color:#fff;padding:0}
+.scene-tile img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;filter:saturate(.87);transition:transform .7s,filter .5s}.scene-tile:hover img,.scene-tile:focus-visible img{transform:scale(1.055);filter:saturate(1.15)}
+.scene-tile .scene-overlay{padding:14px 17px;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:82px}
+.scene-tile strong{font:20px Georgia,serif;display:block}.scene-tile small{font-size:10px;color:#e6c98f;text-transform:uppercase;letter-spacing:.12em}
+.scene-tile .play-ring{border:1px solid #d8b577;border-radius:50%;height:37px;width:37px;display:grid;place-items:center;color:#f5dfae;font-size:16px;flex-shrink:0}
+.cinema-modal{position:fixed;z-index:100;inset:0;background:#02050bef;display:none;align-items:center;justify-content:center;padding:24px}
+.cinema-modal[open]{display:flex}.cinema-dialog{width:min(100%,1040px);position:relative}.cinema-modal video{display:block;width:100%;max-height:76vh;background:#000;aspect-ratio:16/9;object-fit:contain}
+.cinema-close{position:absolute;right:0;top:-51px;border:1px solid #d7b981;background:#141e2d;color:white;padding:9px 17px;cursor:pointer}
+.cinema-caption{display:flex;justify-content:space-between;gap:18px;color:#e6c98f;padding-top:12px;font-size:13px}
+.cinema-caption small{color:#b7c3cf}.cinema-modal:focus-visible{outline:0}
+.chapter::before{content:"";position:absolute;top:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,#e7c5897b,transparent)}
+@media(max-width:750px){.scene-grid{grid-template-columns:1fr}.scene-header{display:block}.cinema-divider{height:85px}.cinema-divider span{font-size:17px}.cinema-caption{display:block}.cinema-letterbox{height:9px}}
+@media(prefers-reduced-motion:reduce){.scene-tile img{transition:none}.cinema-grain{display:none}}
 </style></head>
-<body>
+<body><div id="cinemaProgress" class="cinema-progress" aria-hidden="true"></div><div class="cinema-grain" aria-hidden="true"></div>
 <header><nav><a href="/" class="logo" aria-label="Ir ao início">LUCCA <span>2027</span></a><div class="menu"><a href="#historia">Minha história</a><a href="#trajetoria">Trajetória</a><a href="#movimento">Em movimento</a><a href="#apoie">Apoie</a></div><a class="btn navbtn" href="#apoie">Contribuir</a></nav></header>
 <main>
-<section class="hero" id="inicio"><img class="hero-poster" src="media/poster-abertura.jpg" alt="" aria-hidden="true"><video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="media/poster-abertura.jpg" aria-label="Montagem com trechos reais das apresentações de dança do acervo do Lucca"><source src="media/filme-abertura.mp4" type="video/mp4"></video>
+<section class="hero" id="inicio"><div class="cinema-letterbox top"></div><div class="cinema-letterbox bottom"></div><img class="hero-poster" src="media/poster-abertura.jpg" alt="" aria-hidden="true"><video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="media/poster-abertura.jpg" aria-label="Montagem com trechos reais das apresentações de dança do acervo do Lucca"><source src="media/filme-abertura.mp4" type="video/mp4"></video>
 <div class="wrap"><div class="hero-content"><span class="eyebrow">Brasil → Princeton · Julho de 2027</span><h1>LUCCA <em class="gold">EM</em><br>MOVIMENTO</h1><p class="hero-lead">Uma vida dedicada à dança. Um sonho que atravessa fronteiras.</p><p class="hero-desc">Sou Lucca Ferreira Cardoso, tenho 15 anos, estudo na Escola de Dança de São Paulo e conquistei uma bolsa integral para o programa intensivo da Princeton Ballet School.</p><div class="hero-actions"><a class="btn" href="#movimento">Assista aos meus movimentos ↗</a><a class="btn outline" href="#apoie">Ajude minha viagem</a></div>
-<div class="hero-stat"><span>✦ Bolsa de 100% para o curso</span><span>✦ 12 julho — 13 agosto 2027</span><span>✦ Princeton, EUA</span></div></div></div><span class="scroll-label">Role para descobrir ↓</span></section>
+<div class="cinema-controls"><button id="cinemaPause" class="cinema-icon" type="button" aria-pressed="true">Ⅱ Pausar abertura</button><button id="cinemaMotion" class="cinema-icon" type="button" aria-pressed="false">✦ Reduzir efeitos</button><span class="cinema-note">Vídeos reais · sem áudio automático</span></div><div class="hero-stat"><span>✦ Bolsa de 100% para o curso</span><span>✦ 12 julho — 13 agosto 2027</span><span>✦ Princeton, EUA</span></div></div></div><span class="scroll-label">Role para descobrir ↓</span></section>
+<section class="scene-nav" aria-label="Selecione um capítulo em vídeo"><div class="wrap">
+<div class="scene-header"><div><div class="eyebrow">Escolha uma cena</div><h2>Um palco. Muitas histórias.</h2></div><p>Entre na história do Lucca por meio de trechos reais. Os filmes abrem apenas quando você escolher assistir.</p></div>
+<div class="scene-grid">
+<button class="scene-tile" type="button" data-film="media/solo-2025.mp4" data-title="O palco como expressão" data-caption="Registro de 2025 · Lucca em figurino vermelho e preto"><img src="media/poster-abertura.jpg" loading="lazy" alt="Cena de espetáculo do acervo de Lucca"><span class="scene-overlay"><span><small>Cena 01 · 2025</small><strong>O palco como expressão</strong></span><span class="play-ring" aria-hidden="true">▶</span></span></button>
+<button class="scene-tile" type="button" data-film="media/valsa-2026.mp4" data-title="Valsa em parceria" data-caption="Registro de 2026 · Lucca de preto e gravata vinho"><img src="media/poster-abertura.jpg" loading="lazy" alt="Imagem de capa do acervo de apresentações"><span class="scene-overlay"><span><small>Cena 02 · 2026</small><strong>A elegância da valsa</strong></span><span class="play-ring" aria-hidden="true">▶</span></span></button>
+<button class="scene-tile" type="button" data-film="media/filme-abertura.mp4" data-title="Uma jornada pela dança" data-caption="Montagem editorial com cenas do acervo familiar"><img src="media/poster-abertura.jpg" loading="lazy" alt="Montagem de apresentações do acervo de Lucca"><span class="scene-overlay"><span><small>Cena 03 · Princeton 2027</small><strong>Uma jornada em movimento</strong></span><span class="play-ring" aria-hidden="true">▶</span></span></button>
+</div></div></section>
+<div class="cinema-divider" aria-hidden="true"><span>A arte transforma cada passo em uma história.</span></div>
 <section id="historia"><div class="wrap two"><div class="reveal"><div class="eyebrow">Capítulo 01 · A origem</div><h2>O começo de <em class="gold">uma paixão.</em></h2><p>Desde pequeno, a dança faz parte da minha vida. Foram anos de ensaios, aulas e apresentações que me ensinaram disciplina e a emoção de estar em cena.</p><p>Estudo na Escola de Dança de São Paulo (EDASP), vinculada à Fundação Theatro Municipal. Quero me tornar um bailarino profissional de balé clássico e contemporâneo.</p><p>Na minha primeira audição internacional, recebi uma notícia que mudou meus planos: uma bolsa de estudos de <strong>100% sobre o curso</strong> da Princeton Ballet School, nos Estados Unidos.</p></div><div class="story-quote reveal"><p>O próximo passo da minha história pode começar em Princeton.</p><small class="gold">LUCCA FERREIRA CARDOSO · 2027</small></div></div></section>
 <section class="chapter" id="trajetoria"><div class="wrap"><div class="section-title reveal"><div class="eyebrow">Capítulo 02 · O caminho</div><h2>Dos primeiros palcos <em class="gold">ao mundo.</em></h2><p>Um pouco das experiências que vêm formando o meu caminho artístico.</p></div>
 <div class="timeline">
@@ -65,7 +102,7 @@ footer{background:#060d17;border-top:1px solid #ffffff21;padding:34px 0;color:#a
 </div></div>
 <div class="grid-four">
 <article class="media-card reveal"><video controls playsinline preload="metadata"><source src="media/palco-vermelho.mp4" type="video/mp4"></video><div class="info"><h3>Cena de palco</h3><p>Acervo de novembro de 2026.</p></div></article>
-<article class="media-card reveal"><video controls playsinline preload="metadata"><source src="media/cena-contemporanea.mp4" type="video/mp4"></video><div class="info"><h3>Expressão e parceria</h3><p>Acervo de novembro de 2026.</p></div></article>
+<article class="media-card reveal"><video controls playsinline preload="metadata"><source src="media/cena-contemporanea.mp4" type="video/mp4"></video><div class="info"><h3>Registro de espetáculo</h3><p>Acervo de novembro de 2026.</p></div></article>
 <article class="media-card reveal"><video controls playsinline preload="metadata"><source src="media/elenco.mp4" type="video/mp4"></video><div class="info"><h3>O espetáculo</h3><p>Acervo de novembro de 2026.</p></div></article>
 <article class="media-card reveal" style="display:flex;align-items:center"><div class="info"><div class="eyebrow">A história continua</div><h3>Mais vídeos em breve</h3><p>O portfólio será ampliado com novos registros e apresentações.</p></div></article>
 </div>
@@ -95,4 +132,29 @@ else if(video){video.play().catch(()=>{video.style.display='none'})}
 if('IntersectionObserver' in window&&!reduce){const o=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');o.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(e=>o.observe(e))}else document.querySelectorAll('.reveal').forEach(e=>e.classList.add('visible'));
 document.querySelectorAll('.media-card video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('.media-card video').forEach(other=>{if(other!==v)other.pause()})));
 })();
-</script></body></html>
+</script><div class="cinema-modal" id="cinemaModal" role="dialog" aria-modal="true" aria-label="Reprodutor cinematográfico" aria-hidden="true">
+<div class="cinema-dialog"><button type="button" id="cinemaClose" class="cinema-close">✕ Fechar vídeo</button>
+<video id="cinemaPlayer" controls playsinline preload="none"></video>
+<div class="cinema-caption"><strong id="cinemaTitle"></strong><small id="cinemaCaption"></small></div>
+</div></div>
+<script>
+(()=>{"use strict";
+const hero=document.querySelector(".hero-video"),pause=document.getElementById("cinemaPause"),progress=document.getElementById("cinemaProgress"),modal=document.getElementById("cinemaModal"),player=document.getElementById("cinemaPlayer"),close=document.getElementById("cinemaClose"),toggle=document.getElementById("cinemaMotion");
+let previousFocus=null;
+const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const update=()=>{if(!pause||!hero)return;pause.textContent=hero.paused?"▶ Reproduzir abertura":"Ⅱ Pausar abertura";pause.setAttribute("aria-pressed",String(!hero.paused))};
+pause?.addEventListener("click",()=>{if(hero.paused){hero.play().catch(()=>{});}else{hero.pause()}update()});
+hero?.addEventListener("play",update);hero?.addEventListener("pause",update);update();
+function scrollProgress(){const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?Math.max(0,Math.min(100,window.scrollY/max*100)):0)+"%"}
+document.addEventListener("scroll",scrollProgress,{passive:true});scrollProgress();
+function openScene(button){previousFocus=document.activeElement;player.pause();player.src=button.dataset.film;player.load();document.getElementById("cinemaTitle").textContent=button.dataset.title;document.getElementById("cinemaCaption").textContent=button.dataset.caption;modal.setAttribute("open","");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";close.focus();hero?.pause();update();player.play().catch(()=>{})}
+function closeScene(){player.pause();player.removeAttribute("src");player.load();modal.removeAttribute("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";previousFocus?.focus();if(!reduce&&toggle?.getAttribute("aria-pressed")!=="true"&&window.scrollY<window.innerHeight){hero?.play().catch(()=>{})}}
+document.querySelectorAll(".scene-tile").forEach(b=>b.addEventListener("click",()=>openScene(b)));
+close?.addEventListener("click",closeScene);modal?.addEventListener("click",e=>{if(e.target===modal)closeScene()});
+document.addEventListener("keydown",e=>{if(modal.hasAttribute("open")){if(e.key==="Escape")closeScene();if(e.key==="Tab"){const nodes=[close,player];const i=nodes.indexOf(document.activeElement);if(e.shiftKey&&i===0){e.preventDefault();player.focus()}else if(!e.shiftKey&&i===1){e.preventDefault();close.focus()}}}});
+toggle?.addEventListener("click",()=>{const isOff=toggle.getAttribute("aria-pressed")==="true";toggle.setAttribute("aria-pressed",String(!isOff));toggle.textContent=isOff?"✦ Reduzir efeitos":"✦ Efeitos reduzidos";document.body.classList.toggle("motion-off",!isOff);if(!isOff)hero?.pause();else if(!reduce)hero?.play().catch(()=>{})});
+if(reduce){document.body.classList.add("motion-off");toggle?.setAttribute("aria-pressed","true");if(toggle)toggle.textContent="✦ Efeitos reduzidos";}
+})();
+</script>
+<style>.motion-off .reveal{opacity:1!important;transform:none!important;transition:none!important}.motion-off .cinema-grain{display:none}.motion-off .scene-tile img{transition:none}</style>
+</body></html>
