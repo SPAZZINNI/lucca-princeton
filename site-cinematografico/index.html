@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<base href="/site-cinematografico/">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#081222">
 <meta name="description" content="Conheça a história de Lucca Ferreira Cardoso, bailarino da EDASP que conquistou bolsa integral para o Princeton Ballet School Summer Intensive 2027. Apoie sua viagem.">
@@ -20,13 +21,13 @@ p{margin:12px 0 22px}.wrap{width:min(1200px,calc(100% - 48px));margin:auto}.gold
 header{position:fixed;top:0;z-index:20;width:100%;background:#07101ce6;backdrop-filter:blur(15px);border-bottom:1px solid #ffffff1b}
 nav{max-width:1250px;padding:13px 22px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.logo{font:600 21px Georgia,serif;letter-spacing:.14em;white-space:nowrap}.logo span{color:var(--gold)}.menu{display:flex;gap:24px;text-transform:uppercase;font-size:10px;letter-spacing:.13em}.menu a:hover{color:var(--gold)}.navbtn{padding:10px 16px;font-size:12px}
 .hero{min-height:100svh;position:relative;display:grid;align-items:end;isolation:isolate;background:#142337;overflow:hidden}
-.hero-video,.hero-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;z-index:-3}
-.hero-poster{z-index:-4}
-.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#050b14e8 0%,#07111bbb 43%,#09142245 100%),linear-gradient(0deg,#07101ef9 0%,transparent 53%);}
-.hero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22;background:repeating-linear-gradient(0deg,transparent 0px,transparent 4px,#dbb87508 5px)}
-.hero-content{padding:165px 0 105px;max-width:940px}.hero h1{margin:24px 0 10px}.hero-lead{font:italic clamp(19px,2.4vw,28px)/1.45 Georgia,serif;max-width:660px;color:#f0e8da}
+.hero-video,.hero-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;z-index:1}
+.hero-poster{z-index:0}
+.hero:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,#050b14e8 0%,#07111bbb 43%,#09142245 100%),linear-gradient(0deg,#07101ef9 0%,transparent 53%);}
+.hero:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.22;background:repeating-linear-gradient(0deg,transparent 0px,transparent 4px,#dbb87508 5px)}
+.hero-content{position:relative;z-index:5;padding:165px 0 105px;max-width:940px}.hero h1{margin:24px 0 10px}.hero-lead{font:italic clamp(19px,2.4vw,28px)/1.45 Georgia,serif;max-width:660px;color:#f0e8da}
 .hero-desc{max-width:570px;color:#d8e1e9}.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}.hero-stat{border-top:1px solid #e7c5897d;margin-top:55px;padding-top:20px;display:flex;flex-wrap:wrap;gap:26px;font-size:12px;letter-spacing:.035em;color:#e1e8ef}
-.scroll-label{position:absolute;right:22px;bottom:30px;color:var(--gold);font-size:10px;letter-spacing:.22em;text-transform:uppercase;writing-mode:vertical-rl}
+.scroll-label{z-index:5;right:22px;bottom:30px;color:var(--gold);font-size:10px;letter-spacing:.22em;text-transform:uppercase;writing-mode:vertical-rl}
 section{padding:110px 0;position:relative}.section-title{max-width:850px;margin-bottom:48px}.section-title h2{margin:14px 0 19px}.section-title p{font-size:17px;color:var(--mute)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}.story-quote{padding:40px;border:1px solid var(--line);background:radial-gradient(circle at top left,#2a3845,#112138 68%);position:relative}.story-quote:before{content:"✦";font-size:55px;color:var(--gold)}.story-quote p{font:italic clamp(23px,3vw,35px)/1.45 Georgia,serif}
 .chapter{background:linear-gradient(145deg,#101d2e,#0a1424)}.timeline{border-top:1px solid var(--line)}.timeline-item{padding:32px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:130px 1fr 1.1fr;gap:32px;align-items:start}.timeline-item .year{font:32px Georgia,serif;color:var(--gold)}.timeline-item p{color:var(--mute);margin:0}.timeline-item h3{font-size:24px}
@@ -102,18 +103,23 @@ body{background:#050a12}
 .scroll-film-end{display:none}
 }
 @media(prefers-reduced-motion:reduce){.scroll-film-step{transition:none;transform:none}.scroll-film{height:260svh}}
+
+/* v13: ensure video never sits behind hero background, and keep captions visible */
+.hero>.wrap{position:relative;z-index:5}.hero .cinema-letterbox{z-index:6}
+.hero video.hero-video{display:block;opacity:1;visibility:visible}
+.hero .hero-poster{display:block}
 </style></head>
 <body><div id="cinemaProgress" class="cinema-progress" aria-hidden="true"></div><div class="cinema-grain" aria-hidden="true"></div>
 <header><nav><a href="/" class="logo" aria-label="Ir ao início">LUCCA <span>2027</span></a><div class="menu"><a href="#historia">Minha história</a><a href="#trajetoria">Trajetória</a><a href="#movimento">Em movimento</a><a href="#apoie">Apoie</a></div><a class="btn navbtn" href="#apoie">Contribuir</a></nav></header>
 <main>
-<section class="hero" id="inicio"><div class="cinema-letterbox top"></div><div class="cinema-letterbox bottom"></div><img class="hero-poster" src="media/poster-abertura.jpg" alt="" aria-hidden="true"><video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="media/poster-abertura.jpg" aria-label="Montagem com trechos reais das apresentações de dança do acervo do Lucca"><source src="media/filme-abertura.mp4" type="video/mp4"></video>
+<section class="hero" id="inicio"><div class="cinema-letterbox top"></div><div class="cinema-letterbox bottom"></div><img class="hero-poster" src="/site-cinematografico/media/poster-abertura.jpg" alt="" aria-hidden="true"><video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/site-cinematografico/media/poster-abertura.jpg" aria-label="Montagem com trechos reais das apresentações de dança do acervo do Lucca"><source src="/site-cinematografico/media/filme-abertura.mp4" type="video/mp4"></video>
 <div class="wrap"><div class="hero-content"><span class="eyebrow">Brasil → Princeton · Julho de 2027</span><h1>LUCCA <em class="gold">EM</em><br>MOVIMENTO</h1><p class="hero-lead">Uma vida dedicada à dança. Um sonho que atravessa fronteiras.</p><p class="hero-desc">Sou Lucca Ferreira Cardoso, tenho 15 anos, estudo na Escola de Dança de São Paulo e conquistei uma bolsa integral para o programa intensivo da Princeton Ballet School.</p><div class="hero-actions"><a class="btn" href="#movimento">Assista aos meus movimentos ↗</a><a class="btn outline" href="#apoie">Ajude minha viagem</a></div>
 <div class="cinema-controls"><button id="cinemaPause" class="cinema-icon" type="button" aria-pressed="true">Ⅱ Pausar abertura</button><button id="cinemaMotion" class="cinema-icon" type="button" aria-pressed="false">✦ Reduzir efeitos</button><span class="cinema-note">Vídeos reais · sem áudio automático</span></div><div class="hero-stat"><span>✦ Bolsa de 100% para o curso</span><span>✦ 12 julho — 13 agosto 2027</span><span>✦ Princeton, EUA</span></div></div></div><span class="scroll-label">Role para descobrir ↓</span></section>
 
 <section class="scroll-film" id="filme-na-rolagem" aria-label="Filme interativo da trajetória do Lucca, controlado pela rolagem">
  <div class="scroll-film-sticky">
-  <img class="scroll-film-poster" src="media/poster-abertura.jpg" alt="" aria-hidden="true" loading="eager">
-  <video class="scroll-film-video" id="scrollFilmVideo" src="media/filme-abertura.mp4" preload="auto" muted playsinline webkit-playsinline poster="media/poster-abertura.jpg" aria-label="Montagem com cenas reais de apresentações do Lucca"></video>
+  <img class="scroll-film-poster" src="/site-cinematografico/media/poster-abertura.jpg" alt="" aria-hidden="true" loading="eager">
+  <video class="scroll-film-video" id="scrollFilmVideo" src="/site-cinematografico/media/filme-abertura.mp4" preload="auto" muted playsinline webkit-playsinline poster="/site-cinematografico/media/poster-abertura.jpg" aria-label="Montagem com cenas reais de apresentações do Lucca"></video>
   <div class="scroll-film-tint"></div>
   <div class="scroll-film-head"><span class="eyebrow">Uma história contada em movimento</span></div>
   <div class="scroll-film-end" aria-hidden="true">ROLE A PÁGINA PARA ASSISTIR</div>
@@ -137,9 +143,9 @@ body{background:#050a12}
 <section class="scene-nav" aria-label="Selecione um capítulo em vídeo"><div class="wrap">
 <div class="scene-header"><div><div class="eyebrow">Escolha uma cena</div><h2>Um palco. Muitas histórias.</h2></div><p>Entre na história do Lucca por meio de trechos reais. Os filmes abrem apenas quando você escolher assistir.</p></div>
 <div class="scene-grid">
-<button class="scene-tile" type="button" data-film="media/solo-2025.mp4" data-title="O palco como expressão" data-caption="Registro de 2025 · Lucca em figurino vermelho e preto"><img src="media/poster-abertura.jpg" loading="lazy" alt="Cena de espetáculo do acervo de Lucca"><span class="scene-overlay"><span><small>Cena 01 · 2025</small><strong>O palco como expressão</strong></span><span class="play-ring" aria-hidden="true">▶</span></span></button>
-<button class="scene-tile" type="button" data-film="media/valsa-2026.mp4" data-title="Valsa em parceria" data-caption="Registro de 2026 · Lucca de preto e gravata vinho"><img src="media/poster-abertura.jpg" loading="lazy" alt="Imagem de capa do acervo de apresentações"><span class="scene-overlay"><span><small>Cena 02 · 2026</small><strong>A elegância da valsa</strong></span><span class="play-ring" aria-hidden="true">▶</span></span></button>
-<button class="scene-tile" type="button" data-film="media/filme-abertura.mp4" data-title="Uma jornada pela dança" data-caption="Montagem editorial com cenas do acervo familiar"><img src="media/poster-abertura.jpg" loading="lazy" alt="Montagem de apresentações do acervo de Lucca"><span class="scene-overlay"><span><small>Cena 03 · Princeton 2027</small><strong>Uma jornada em movimento</strong></span><span class="play-ring" aria-hidden="true">▶</span></span></button>
+<button class="scene-tile" type="button" data-film="/site-cinematografico/media/solo-2025.mp4" data-title="O palco como expressão" data-caption="Registro de 2025 · Lucca em figurino vermelho e preto"><img src="/site-cinematografico/media/poster-abertura.jpg" loading="lazy" alt="Cena de espetáculo do acervo de Lucca"><span class="scene-overlay"><span><small>Cena 01 · 2025</small><strong>O palco como expressão</strong></span><span class="play-ring" aria-hidden="true">▶</span></span></button>
+<button class="scene-tile" type="button" data-film="/site-cinematografico/media/valsa-2026.mp4" data-title="Valsa em parceria" data-caption="Registro de 2026 · Lucca de preto e gravata vinho"><img src="/site-cinematografico/media/poster-abertura.jpg" loading="lazy" alt="Imagem de capa do acervo de apresentações"><span class="scene-overlay"><span><small>Cena 02 · 2026</small><strong>A elegância da valsa</strong></span><span class="play-ring" aria-hidden="true">▶</span></span></button>
+<button class="scene-tile" type="button" data-film="/site-cinematografico/media/filme-abertura.mp4" data-title="Uma jornada pela dança" data-caption="Montagem editorial com cenas do acervo familiar"><img src="/site-cinematografico/media/poster-abertura.jpg" loading="lazy" alt="Montagem de apresentações do acervo de Lucca"><span class="scene-overlay"><span><small>Cena 03 · Princeton 2027</small><strong>Uma jornada em movimento</strong></span><span class="play-ring" aria-hidden="true">▶</span></span></button>
 </div></div></section>
 <div class="cinema-divider" aria-hidden="true"><span>A arte transforma cada passo em uma história.</span></div>
 <section id="historia"><div class="wrap two"><div class="reveal"><div class="eyebrow">Capítulo 01 · A origem</div><h2>O começo de <em class="gold">uma paixão.</em></h2><p>Desde pequeno, a dança faz parte da minha vida. Foram anos de ensaios, aulas e apresentações que me ensinaram disciplina e a emoção de estar em cena.</p><p>Estudo na Escola de Dança de São Paulo (EDASP), vinculada à Fundação Theatro Municipal. Quero me tornar um bailarino profissional de balé clássico e contemporâneo.</p><p>Na minha primeira audição internacional, recebi uma notícia que mudou meus planos: uma bolsa de estudos de <strong>100% sobre o curso</strong> da Princeton Ballet School, nos Estados Unidos.</p></div><div class="story-quote reveal"><p>O próximo passo da minha história pode começar em Princeton.</p><small class="gold">LUCCA FERREIRA CARDOSO · 2027</small></div></div></section>
@@ -153,15 +159,15 @@ body{background:#050a12}
 </div></div></section>
 <section class="media-zone" id="movimento"><div class="wrap"><div class="section-title reveal"><div class="eyebrow">Capítulo 03 · A dança em cena</div><h2>Os movimentos contam <em class="gold">minha história.</em></h2><p>Trechos editados de gravações reais, com a identidade física e os movimentos preservados. Toque nos vídeos para iniciar ou pausar.</p></div>
 <div class="media-layout">
-<article class="media-card reveal"><video controls playsinline preload="metadata" poster="media/poster-abertura.jpg"><source src="media/solo-2025.mp4" type="video/mp4">Seu navegador não suporta vídeo.</video><div class="info"><div class="media-subtitle">Acervo · 2025</div><h3>O palco como expressão</h3><p>Lucca identificado pela família no figurino vermelho e preto. Trecho selecionado de apresentação artística.</p></div></article>
+<article class="media-card reveal"><video controls playsinline preload="metadata" poster="/site-cinematografico/media/poster-abertura.jpg"><source src="/site-cinematografico/media/solo-2025.mp4" type="video/mp4">Seu navegador não suporta vídeo.</video><div class="info"><div class="media-subtitle">Acervo · 2025</div><h3>O palco como expressão</h3><p>Lucca identificado pela família no figurino vermelho e preto. Trecho selecionado de apresentação artística.</p></div></article>
 <div class="media-side">
-<article class="media-card reveal"><video controls playsinline preload="metadata"><source src="media/valsa-2026.mp4" type="video/mp4"></video><div class="info"><div class="media-subtitle">Acervo · 2026</div><h3>Valsa em parceria</h3><p>Lucca de traje preto e gravata vinho dançando com uma bailarina.</p></div></article>
-<article class="media-card reveal"><video controls playsinline preload="metadata"><source src="media/solo-palco.mp4" type="video/mp4"></video><div class="info"><div class="media-subtitle">Acervo · 2026</div><h3>Movimento e presença de palco</h3><p>Trecho de espetáculo enviado pela família; identificação do papel em confirmação.</p></div></article>
+<article class="media-card reveal"><video controls playsinline preload="metadata"><source src="/site-cinematografico/media/valsa-2026.mp4" type="video/mp4"></video><div class="info"><div class="media-subtitle">Acervo · 2026</div><h3>Valsa em parceria</h3><p>Lucca de traje preto e gravata vinho dançando com uma bailarina.</p></div></article>
+<article class="media-card reveal"><video controls playsinline preload="metadata"><source src="/site-cinematografico/media/solo-palco.mp4" type="video/mp4"></video><div class="info"><div class="media-subtitle">Acervo · 2026</div><h3>Movimento e presença de palco</h3><p>Trecho de espetáculo enviado pela família; identificação do papel em confirmação.</p></div></article>
 </div></div>
 <div class="grid-four">
-<article class="media-card reveal"><video controls playsinline preload="metadata"><source src="media/palco-vermelho.mp4" type="video/mp4"></video><div class="info"><h3>Cena de palco</h3><p>Acervo de novembro de 2026.</p></div></article>
-<article class="media-card reveal"><video controls playsinline preload="metadata"><source src="media/cena-contemporanea.mp4" type="video/mp4"></video><div class="info"><h3>Registro de espetáculo</h3><p>Acervo de novembro de 2026.</p></div></article>
-<article class="media-card reveal"><video controls playsinline preload="metadata"><source src="media/elenco.mp4" type="video/mp4"></video><div class="info"><h3>O espetáculo</h3><p>Acervo de novembro de 2026.</p></div></article>
+<article class="media-card reveal"><video controls playsinline preload="metadata"><source src="/site-cinematografico/media/palco-vermelho.mp4" type="video/mp4"></video><div class="info"><h3>Cena de palco</h3><p>Acervo de novembro de 2026.</p></div></article>
+<article class="media-card reveal"><video controls playsinline preload="metadata"><source src="/site-cinematografico/media/cena-contemporanea.mp4" type="video/mp4"></video><div class="info"><h3>Registro de espetáculo</h3><p>Acervo de novembro de 2026.</p></div></article>
+<article class="media-card reveal"><video controls playsinline preload="metadata"><source src="/site-cinematografico/media/elenco.mp4" type="video/mp4"></video><div class="info"><h3>O espetáculo</h3><p>Acervo de novembro de 2026.</p></div></article>
 <article class="media-card reveal" style="display:flex;align-items:center"><div class="info"><div class="eyebrow">A história continua</div><h3>Mais vídeos em breve</h3><p>O portfólio será ampliado com novos registros e apresentações.</p></div></article>
 </div>
 <p class="disclaimer">As imagens dos vídeos são registros de apresentações enviados pela família. Não representam filmagens realizadas no Theatro Municipal ou na Princeton salvo quando o evento for expressamente identificado.</p>
