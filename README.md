@@ -60,3 +60,8 @@ Isso é Brasil, em 16/12/2023, no Teatro Frei Caneca, pela Academia Cristina Mor
 
 ### Reprodução dentro da trajetória
 Todos os registros disponíveis de 2018 a 2026 têm players nativos dentro do respectivo ano, sem links externos como interface principal. Isso inclui os dois registros de Isso é Brasil (2023), a Virada Cultural (2025), as Seguidillas da EDASP (2026), os dois trechos de Branca de Neve (2025) e os seis de Don Quixote como Espada (2026). Os arquivos já existentes são reutilizados, sem duplicar mídia. Os quatro novos arquivos são cópias otimizadas dos originais autorizados, com áudio preservado e sem cortes. Princeton 2027 permanece como projeto futuro.
+
+### Acervo de 2024
+- 05/12/2024: O Quebra-Nozes, no Theatro Municipal de São Paulo, pela Escola de Dança de São Paulo (EDASP), da Fundação Theatro Municipal.
+- 14/12/2024: Don Quixote, no Teatro Frei Caneca, pela Academia Cristina Moreno.
+Os dois registros têm players nativos na trajetória, sem links externos. A foto fornecida é apresentada como registro da montagem em dezembro de 2024; a data da apresentação permanece 05/12/2024 conforme informada pela família, sem usar a data do nome da foto como data de apresentação. Papéis específicos não foram informados. Originais preservados; as cópias web mantêm o áudio e a duração completa.
