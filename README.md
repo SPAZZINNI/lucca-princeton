@@ -68,4 +68,8 @@ Os dois registros têm players nativos na trajetória, sem links externos. A fot
 
 
 ### Registros complementares fornecidos por WhatsApp
-Onze vídeos autorizados pela família, publicados nos anos confirmados: V10 em 2019; V02 em 2024; V01 e V11 em 2025; V03, V04, V05, V06, V08, V12 e V13 em 2026. V07 e V09 foram excluídos da seleção. As datas de transferência do WhatsApp não são datas de apresentação; dia, mês, escola e teatro só aparecem quando confirmados. Os vídeos são completos, com áudio original preservado e controles nativos. V02 e V08 tiveram a orientação corrigida. Os originais permanecem preservados fora do repositório.
+Onze vídeos autorizados pela família, publicados nos anos confirmados: V10 em 2019; V02 em 2024; V01 e V11 em 2025; V03, V04, V05, V06, V08, V12 e V13 em 2026. V07 e V09 foram excluídos da seleção. As datas de transferência do WhatsApp não são datas de apresentação; dia, mês, escola e teatro só aparecem quando confirmados. Os registros têm controles nativos e áudio das gravações fornecidas; a edição de V11 está descrita abaixo. V02 e V08 tiveram a orientação corrigida. Os originais permanecem preservados fora do repositório.
+
+
+### Edição de V11 — contemporâneo de 2025
+Por indicação da família, a versão exibida começa em 05:00 do registro original e mantém todo o restante, incluindo o solo indicado. Não foi feita identificação facial, reenquadramento ou corte adicional. O original fornecido permanece preservado fora do repositório; a versão integral anterior permanece no histórico Git.
