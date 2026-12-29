@@ -1,53 +1,8 @@
 (() => {
   'use strict';
-  document.documentElement.classList.add('js');
   const $ = id => document.getElementById(id);
-  const header = document.querySelector('.site-header');
-  const menu = $('siteMenu');
-  const menuToggle = document.querySelector('.menu-toggle');
   const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
   let reduced = motionQuery.matches;
-
-  function measureHeader() {
-    document.documentElement.style.setProperty('--header-height', `${header.getBoundingClientRect().height}px`);
-  }
-  measureHeader();
-  if ('ResizeObserver' in window) new ResizeObserver(measureHeader).observe(header);
-  else addEventListener('resize', measureHeader);
-
-  menuToggle.hidden = false;
-  function closeMenu() {
-    menu.classList.remove('is-open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-  }
-  menuToggle.addEventListener('click', () => {
-    const open = menu.classList.toggle('is-open');
-    menuToggle.setAttribute('aria-expanded', String(open));
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menu.classList.contains('is-open')) {
-      closeMenu();
-      menuToggle.focus();
-    }
-  });
-  document.addEventListener('click', event => {
-    if (!header.contains(event.target)) closeMenu();
-    const link = event.target.closest('a[href^="#"]');
-    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const target = document.getElementById(link.hash.slice(1));
-    if (!target) return;
-    closeMenu();
-    // Keep native anchors/history; only move keyboard focus without scrolling.
-    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-    target.focus({ preventScroll: true });
-  });
-  const mobileQuery = matchMedia('(max-width: 800px)');
-  mobileQuery.addEventListener('change', closeMenu);
-  // Native hash scrolling may occur before the responsive header is measured.
-  if (location.hash) requestAnimationFrame(() => {
-    const target = document.getElementById(location.hash.slice(1));
-    if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
-  });
 
   const hero = document.querySelector('.hero-video');
   const pauseHero = $('cinemaPause');
@@ -57,6 +12,7 @@
   const chapters = Array.from(document.querySelectorAll('.chapter-button'));
   const scenes = cards.map(card => ({
     src: card.querySelector('video').getAttribute('src'),
+    poster: card.querySelector('video').getAttribute('poster'),
     title: card.querySelector('h3').textContent,
     description: card.dataset.description,
     meta: card.querySelector('.eyebrow').firstChild.textContent,
@@ -93,6 +49,7 @@
     if (!heroWanted || reduced || !heroVisible || document.hidden) return;
     heroIndex = (heroIndex + 1) % opening.length;
     hero.src = `/site-cinematografico/media/${opening[heroIndex]}`;
+    hero.poster = `/site-cinematografico/media/poster-${opening[heroIndex].replace('.mp4', '.jpg')}`;
     syncHero();
   });
   function setMotion(value) {
@@ -154,6 +111,7 @@
     });
     clearFeedback();
     player.src = scene.src;
+    player.poster = scene.poster;
     player.load();
     if (resume) player.play().catch(() => {});
   }
@@ -207,14 +165,4 @@
     else syncHero();
   });
 
-  const copyPix = $('copyPix');
-  copyPix.hidden = false;
-  copyPix.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText($('pix').textContent.trim());
-      $('copyStatus').textContent = 'Chave Pix copiada!';
-    } catch {
-      $('copyStatus').textContent = 'Não foi possível copiar automaticamente. Selecione e copie a chave acima.';
-    }
-  });
 })();
