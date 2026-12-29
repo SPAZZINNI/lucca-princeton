@@ -54,3 +54,6 @@ Cinema, Academia Cristina Moreno, em 12/12/2021. Participação de Lucca em bal�
 
 ### Acervo de 2022
 Cinema, em 12/11/2022, Teatro J. Safra, Academia Cristina Moreno. Piratas do Caribe no balé (Lucca usa a única bandana preta, conforme identificação fornecida pela família) e Minions no sapateado. Os vídeos fornecidos foram associados pelas cenas: VID_20221112_195216.mp4 a Piratas do Caribe e VID_20221112_193350.mp4 a Minions. Uma foto de Minions acompanha os registros. A entrada genérica anterior de 2022 foi substituída pelos dados confirmados pela família.
+
+### Registro de 2023
+Isso é Brasil, em 16/12/2023, no Teatro Frei Caneca, pela Academia Cristina Moreno. O espetáculo contou com orquestra ao vivo, conforme relato da família. Os registros VID_20231216_183034.mp4 e VID_20231216_195510.mp4 são acessados por dois links compartilhados do OneDrive, em ordem dos horários dos arquivos. Acesso sem login e reprodução conferidos nos dois vídeos; os arquivos permanecem no OneDrive.
