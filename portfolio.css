@@ -96,4 +96,7 @@
 .timeline-event .event-note{margin-top:20px;padding-left:16px;border-left:2px solid #92703d}
 @media(max-width:1100px){.trajectory-nav{display:flex;overflow-x:auto;scrollbar-width:thin}.trajectory-nav a{flex:0 0 150px}}
 
-.event-recordings{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:20px}.event-recordings .text-link{margin:0}
+
+.archive-videos{margin-top:4px}.archive-videos:only-child{margin-top:0}.archive-videos figcaption{color:var(--muted-ink)}
+
+.archive-videos>figure:only-child{grid-column:1/-1;max-width:760px;width:100%}.archive-videos>figure.portrait{max-width:320px}.archive-videos .portrait video{aspect-ratio:9/16}

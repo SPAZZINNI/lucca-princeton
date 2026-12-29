@@ -25,7 +25,7 @@ O conteúdo fica em `index.html`; o comportamento está em `trajectory.js` e os 
 
 Registros confirmados nesta atualização: dança contemporânea pela EDASP na Virada Cultural de São Paulo, em **24 de maio de 2025**, e participação nas **Seguidillas de Don Quixote**, pela EDASP no Theatro Municipal de São Paulo, em **29 de setembro de 2026**. Essa montagem é separada da participação como Espada pelo Studio Thais Magalhães.
 
-Os novos registros têm botões para os álbuns compartilhados no Google Fotos. O vídeo das Seguidillas teve reprodução confirmada; o de contemporâneo ainda estava em processamento na consulta. Os arquivos não foram incorporados à hospedagem do site. As páginas não expõem os endereços privados inicialmente fornecidos.
+Os registros da Virada Cultural e das Seguidillas têm players nativos no próprio ano, com cópias otimizadas na hospedagem do site. As páginas não dependem dos álbuns compartilhados do Google Fotos para a reprodução.
 
 ## Estado atual
 As duas páginas públicas estão integradas em uma jornada: o portfólio reúne informações e a campanha, enquanto a experiência cinematográfica apresenta os vídeos reais e conduz ao portfólio. O acervo de vídeos ainda é atualizado via código do repositório, sem painel editorial.
@@ -56,4 +56,7 @@ Cinema, Academia Cristina Moreno, em 12/12/2021. Participação de Lucca em bal�
 Cinema, em 12/11/2022, Teatro J. Safra, Academia Cristina Moreno. Piratas do Caribe no balé (Lucca usa a única bandana preta, conforme identificação fornecida pela família) e Minions no sapateado. Os vídeos fornecidos foram associados pelas cenas: VID_20221112_195216.mp4 a Piratas do Caribe e VID_20221112_193350.mp4 a Minions. Uma foto de Minions acompanha os registros. A entrada genérica anterior de 2022 foi substituída pelos dados confirmados pela família.
 
 ### Registro de 2023
-Isso é Brasil, em 16/12/2023, no Teatro Frei Caneca, pela Academia Cristina Moreno. O espetáculo contou com orquestra ao vivo, conforme relato da família. Os registros VID_20231216_183034.mp4 e VID_20231216_195510.mp4 são acessados por dois links compartilhados do OneDrive, em ordem dos horários dos arquivos. Acesso sem login e reprodução conferidos nos dois vídeos; os arquivos permanecem no OneDrive.
+Isso é Brasil, em 16/12/2023, no Teatro Frei Caneca, pela Academia Cristina Moreno. O espetáculo contou com orquestra ao vivo, conforme relato da família. Os registros VID_20231216_183034.mp4 e VID_20231216_195510.mp4 aparecem em players nativos, em ordem dos horários dos arquivos, com cópias otimizadas na hospedagem do site. Os originais permanecem preservados.
+
+### Reprodução dentro da trajetória
+Todos os registros disponíveis de 2018 a 2026 têm players nativos dentro do respectivo ano, sem links externos como interface principal. Isso inclui os dois registros de Isso é Brasil (2023), a Virada Cultural (2025), as Seguidillas da EDASP (2026), os dois trechos de Branca de Neve (2025) e os seis de Don Quixote como Espada (2026). Os arquivos já existentes são reutilizados, sem duplicar mídia. Os quatro novos arquivos são cópias otimizadas dos originais autorizados, com áudio preservado e sem cortes. Princeton 2027 permanece como projeto futuro.
