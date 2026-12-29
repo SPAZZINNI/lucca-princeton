@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="/portfolio.css">
 <script src="/site.js" defer></script>
 <script src="/portfolio.js" defer></script>
+<script src="/trajectory.js" defer></script>
 </head>
 <body class="portfolio-page">
 <a class="skip-link" href="#historia">Pular para o conteúdo</a>
@@ -63,13 +64,41 @@
 
   <section class="timeline-section light-surface" id="trajetoria" aria-labelledby="careerTitle" tabindex="-1">
     <div class="wrap">
-      <div class="section-heading"><h2 id="careerTitle">Trajetória</h2></div>
-      <ol class="career-list">
-        <li><span class="career-year">2022</span><h3>Apresentações</h3><p><i>Piratas do Caribe</i> e <i>Dançando na Chuva</i>.</p></li>
-        <li><span class="career-year">2025</span><h3>Caçador em Branca de Neve</h3><p>Academia Cristina Moreno, no Teatro Frei Caneca.</p></li>
-        <li><span class="career-year">2026</span><h3>Espada em Don Quixote</h3><p>Bailarino convidado do Studio Thais Magalhães.</p></li>
-        <li><span class="career-year">2027</span><h3>Princeton Ballet School</h3><p>Curso de verão em julho, com bolsa integral.</p></li>
-      </ol>
+      <div class="section-heading"><h2 id="careerTitle">Trajetória</h2><p>Selecione um ano para conhecer as apresentações e os projetos desse período.</p></div>
+      <nav class="trajectory-nav" aria-label="Anos da trajetória">
+        <a href="#trajetoria-2022"><strong>2022</strong><span>Apresentações</span></a>
+        <a href="#trajetoria-2025"><strong>2025</strong><span>EDASP e Branca de Neve</span></a>
+        <a href="#trajetoria-2026"><strong>2026</strong><span>EDASP e Don Quixote</span></a>
+        <a href="#trajetoria-2027"><strong>2027</strong><span>Princeton</span></a>
+      </nav>
+      <div class="trajectory-content">
+        <section class="trajectory-year" id="trajetoria-2022" aria-labelledby="yearTitle2022" tabindex="-1">
+          <h3 id="yearTitle2022">2022</h3>
+          <div class="timeline-events"><article class="timeline-event text-only"><div><h4>Apresentações</h4><p><i>Piratas do Caribe</i> e <i>Dançando na Chuva</i>.</p></div></article></div>
+        </section>
+        <section class="trajectory-year" id="trajetoria-2025" aria-labelledby="yearTitle2025" tabindex="-1">
+          <h3 id="yearTitle2025">2025</h3>
+          <div class="timeline-events"><article class="timeline-event text-only" id="virada-cultural-2025" tabindex="-1"><div><p class="event-date"><time datetime="2025-05-24">24 de maio de 2025</time></p><h4>Virada Cultural de São Paulo</h4><dl class="event-facts"><div><dt>Modalidade</dt><dd>Dança contemporânea</dd></div><div><dt>Escola</dt><dd>Escola de Dança de São Paulo (EDASP)</dd></div></dl><a class="text-link event-link" href="https://photos.app.goo.gl/mtoXGSvmyQvZW7Qg9" target="_blank" rel="noopener noreferrer">Ver registro no Google Fotos ↗</a></div></article>
+          <article class="timeline-event" id="branca-de-neve-2025">
+            <div><p class="event-date">2025</p><h4>Branca de Neve</h4><dl class="event-facts"><div><dt>Papel</dt><dd>Caçador</dd></div><div><dt>Escola</dt><dd>Academia Cristina Moreno</dd></div><div><dt>Local</dt><dd>Teatro Frei Caneca</dd></div></dl></div>
+            <a class="timeline-media" href="/site-cinematografico#apresentacao-1"><img src="/site-cinematografico/media/poster-solo-2025.jpg" alt="Lucca como Caçador em Branca de Neve" width="960" height="540" loading="lazy"><span>Assistir à apresentação</span></a>
+          </article></div>
+        </section>
+        <section class="trajectory-year" id="trajetoria-2026" aria-labelledby="yearTitle2026" tabindex="-1" data-default-year>
+          <h3 id="yearTitle2026">2026</h3>
+          <div class="timeline-events">
+            <article class="timeline-event text-only" id="don-quixote-edasp-2026" tabindex="-1"><div><p class="event-date"><time datetime="2026-09-29">29 de setembro de 2026</time></p><h4>Don Quixote</h4><dl class="event-facts"><div><dt>Participação</dt><dd>Seguidillas</dd></div><div><dt>Modalidade</dt><dd>Balé de repertório</dd></div><div><dt>Escola</dt><dd>Escola de Dança de São Paulo (EDASP)</dd></div><div><dt>Local</dt><dd>Theatro Municipal de São Paulo</dd></div></dl><a class="text-link event-link" href="https://photos.app.goo.gl/T5pqskPxZ2gBz6Jb7" target="_blank" rel="noopener noreferrer">Ver registro no Google Fotos ↗</a></div></article>
+            <article class="timeline-event" id="don-quixote-espada-2026" tabindex="-1">
+              <div><p class="event-date">2026</p><h4>Don Quixote</h4><dl class="event-facts"><div><dt>Papel</dt><dd>Espada</dd></div><div><dt>Participação</dt><dd>Bailarino convidado do Studio Thais Magalhães</dd></div></dl></div>
+              <a class="timeline-media" href="/site-cinematografico#apresentacao-3"><img src="/site-cinematografico/media/poster-solo-palco.jpg" alt="Lucca como Espada em Don Quixote" width="960" height="540" loading="lazy"><span>Assistir à apresentação</span></a>
+            </article>
+          </div>
+        </section>
+        <section class="trajectory-year" id="trajetoria-2027" aria-labelledby="yearTitle2027" tabindex="-1">
+          <h3 id="yearTitle2027">2027</h3>
+          <div class="timeline-events"><article class="timeline-event text-only"><div><p class="event-date">Julho de 2027</p><h4>Princeton Ballet School</h4><p>Bolsa integral para o Summer Intensive.</p><a class="text-link" href="#apoiar">Conhecer o projeto Princeton 2027</a></div></article></div>
+        </section>
+      </div>
     </div>
   </section>
 

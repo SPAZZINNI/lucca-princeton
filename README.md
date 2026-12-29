@@ -17,6 +17,16 @@ Importe este repositório pelo painel Vercel, selecione **Other** como framework
 
 A arquitetura editorial está preparada para adicionar novas temporadas e notícias. A próxima evolução técnica planejada é administrar repertório, agenda, imagens, vídeos e novidades em um único CMS/banco de dados, mantendo a campanha de 2027 como conteúdo datado. **Esses recursos ainda não estão implementados.**
 
+## Trajetória interativa
+
+A seção `#trajetoria` permite escolher um ano e abrir os registros daquele período. Os links `#trajetoria-2025`, `#trajetoria-2026` e os demais anos preservam a seleção ao atualizar a página e ao usar voltar/avançar. O seletor acompanha a leitura dentro da seção. Sem JavaScript, todos os períodos permanecem acessíveis.
+
+O conteúdo fica em `index.html`; o comportamento está em `trajectory.js` e os estilos em `portfolio.css`. Para adicionar um período, inclua um link no seletor e uma seção `.trajectory-year` com ID correspondente. Eventos também podem receber um ID para acesso direto.
+
+Registros confirmados nesta atualização: dança contemporânea pela EDASP na Virada Cultural de São Paulo, em **24 de maio de 2025**, e participação nas **Seguidillas de Don Quixote**, pela EDASP no Theatro Municipal de São Paulo, em **29 de setembro de 2026**. Essa montagem é separada da participação como Espada pelo Studio Thais Magalhães.
+
+Os novos registros têm botões para os álbuns compartilhados no Google Fotos. O vídeo das Seguidillas teve reprodução confirmada; o de contemporâneo ainda estava em processamento na consulta. Os arquivos não foram incorporados à hospedagem do site. As páginas não expõem os endereços privados inicialmente fornecidos.
+
 ## Estado atual
 As duas páginas públicas estão integradas em uma jornada: o portfólio reúne informações e a campanha, enquanto a experiência cinematográfica apresenta os vídeos reais e conduz ao portfólio. O acervo de vídeos ainda é atualizado via código do repositório, sem painel editorial.
 
