@@ -125,9 +125,9 @@ body{background:#050a12}
 <body><div id="cinemaProgress" class="cinema-progress" aria-hidden="true"></div><div class="cinema-grain" aria-hidden="true"></div>
 <header><nav><a href="/" class="logo" aria-label="Ir ao início">LUCCA <span>2027</span></a><div class="menu"><a href="#historia">Minha história</a><a href="#trajetoria">Trajetória</a><a href="#movimento">Em movimento</a><a href="#apoie">Apoie</a></div><a class="btn navbtn" href="#apoie">Contribuir</a></nav></header>
 <main>
-<section class="hero" id="inicio"><div class="cinema-letterbox top"></div><div class="cinema-letterbox bottom"></div><img class="hero-poster" src="/site-cinematografico/media/poster-abertura.jpg" alt="" aria-hidden="true"><video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/site-cinematografico/media/poster-abertura.jpg" aria-label="Lucca em apresentação de palco em 2025"><source src="/site-cinematografico/media/solo-2025.mp4" type="video/mp4"></video>
+<section class="hero" id="inicio"><div class="cinema-letterbox top"></div><div class="cinema-letterbox bottom"></div><img class="hero-poster" src="/site-cinematografico/media/poster-abertura.jpg" alt="" aria-hidden="true"><video class="hero-video" autoplay muted playsinline preload="metadata" poster="/site-cinematografico/media/poster-abertura.jpg" aria-label="Abertura com cinco apresentações de palco"><source src="/site-cinematografico/media/palco-vermelho.mp4" type="video/mp4"></video>
 <div class="wrap"><div class="hero-content"><span class="eyebrow">Brasil → Princeton · Julho de 2027</span><h1>LUCCA <em class="gold">EM</em><br>MOVIMENTO</h1><p class="hero-lead">Uma vida dedicada à dança. Um sonho que atravessa fronteiras.</p><p class="hero-desc">Sou Lucca Ferreira Cardoso, tenho 15 anos, estudo na Escola de Dança de São Paulo e conquistei uma bolsa integral para o programa intensivo da Princeton Ballet School.</p><div class="hero-actions"><a class="btn" href="#movimento">Assista aos meus movimentos ↗</a><a class="btn outline" href="#apoie">Ajude minha viagem</a></div>
-<div class="cinema-controls"><button id="cinemaPause" class="cinema-icon" type="button" aria-pressed="true">Ⅱ Pausar abertura</button><button id="cinemaMotion" class="cinema-icon" type="button" aria-pressed="false">✦ Reduzir efeitos</button><span class="cinema-note">Vídeos reais · sem áudio automático</span></div><div class="hero-stat"><span>✦ Bolsa de 100% para o curso</span><span>✦ 12 julho — 13 agosto 2027</span><span>✦ Princeton, EUA</span></div></div></div><span class="scroll-label">Role para descobrir ↓</span></section>
+<div class="cinema-controls"><button id="cinemaPause" class="cinema-icon" type="button" aria-pressed="true">Ⅱ Pausar abertura</button><button id="cinemaMotion" class="cinema-icon" type="button" aria-pressed="false">✦ Reduzir efeitos</button><span class="cinema-note">Cinco registros de palco · sem áudio automático</span></div><div class="hero-stat"><span>✦ Bolsa de 100% para o curso</span><span>✦ 12 julho — 13 agosto 2027</span><span>✦ Princeton, EUA</span></div></div></div><span class="scroll-label">Role para descobrir ↓</span></section>
 
 <section class="scroll-film stage-only" id="filme-na-rolagem" aria-label="Cinco cenas de apresentações de palco acompanhando a rolagem"><div class="scroll-film-sticky"><div class="stage-film-stack"><video class="stage-film-clip active" data-scene="0" src="/site-cinematografico/media/solo-2025.mp4" preload="auto" muted playsinline loop aria-label="O palco como expressão"></video>
 <video class="stage-film-clip" data-scene="1" src="/site-cinematografico/media/solo-palco.mp4" preload="metadata" muted playsinline loop aria-label="A linguagem do movimento"></video>
@@ -215,4 +215,28 @@ btn.addEventListener("click",()=>{const v=clips[active];if(!v)return;if(playing)
 update();
 })();
 </script>
-</body></html>
+<script>
+/* Abertura v15: cinco apresentações em sequência. */
+(()=>{
+const video=document.querySelector('.hero-video');if(!video)return;
+const root='/site-cinematografico/media/';
+const clips=[
+ {file:'palco-vermelho.mp4',rate:.62},
+ {file:'solo-2025.mp4',rate:1},
+ {file:'solo-palco.mp4',rate:1},
+ {file:'cena-contemporanea.mp4',rate:1},
+ {file:'elenco.mp4',rate:1}
+];
+let i=0;
+function tune(){video.playbackRate=clips[i].rate}
+video.loop=false;
+video.addEventListener('loadedmetadata',tune);
+video.addEventListener('ended',()=>{
+ i=(i+1)%clips.length;
+ video.src=root+clips[i].file;
+ video.load();
+ video.play().catch(()=>{});
+});
+tune();
+})();
+</script></body></html>
