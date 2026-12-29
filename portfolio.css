@@ -34,7 +34,7 @@
 .repertoire li{padding:12px 0;border-bottom:1px solid #c8bda9;font:italic 21px/1.4 Georgia,serif}
 .role-list{margin:0}.role-list>div{padding:16px 0;border-bottom:1px solid #c8bda9}.role-list dt{font:26px Georgia,serif}.role-list dd{margin:8px 0 0;color:var(--muted-ink)}
 .timeline-section{padding-top:0}
-.trajectory-nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-bottom:24px;padding-block:12px;position:sticky;top:var(--header-height);z-index:8;background:var(--cream)}
+.trajectory-nav{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px;margin-bottom:24px;padding-block:12px;position:sticky;top:var(--header-height);z-index:8;background:var(--cream)}
 .trajectory-nav a{min-width:0;border:1px solid #b7a58b;padding:18px 20px;display:grid;gap:6px;background:#fffcf6;min-height:104px}
 .trajectory-nav strong{font:30px Georgia,serif;color:#76531b}
 .trajectory-nav span{font-size:14px;color:var(--muted-ink)}
