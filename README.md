@@ -24,7 +24,7 @@ O portal completo desenvolvido anteriormente (v9) continua disponível no pacote
 
 **Não está implementado:** confirmação automática de Pix, cadastro persistente, disparo de e-mail/WhatsApp, painel de notícias funcional, armazenamento de vídeos, integração real com o Vakinha, atualização do saldo em tempo real.
 
-Os dados de progresso são ilustrativos e não devem ser apresentados como saldo bancário real.
+O portfólio não exibe saldo arrecadado nem progresso fictício. A meta de R$ 55.000 foi consultada na campanha oficial da Vakinha (ID 6567121); o visitante acompanha a arrecadação atualizada pela própria plataforma. Não há sincronização automática de valores com a Vakinha.
 
 ## Próximos passos
 - Supabase Auth + Storage + PostgreSQL para painel, fotos, vídeos e notícias.

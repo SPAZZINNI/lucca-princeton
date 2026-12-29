@@ -5,11 +5,12 @@
 <meta name="theme-color" content="#081222">
 <meta name="description" content="Assista ao filme com as apresentações reais do bailarino Lucca Ferreira Cardoso. Conheça seu portfólio e participe do projeto Princeton 2027.">
 <meta property="og:title" content="Lucca em Movimento — Rumo a Princeton 2027">
-<meta property="og:description" content="Uma vida dedicada à dança. Uma bolsa integral conquistada. Ajude a transformar essa oportunidade em realidade.">
+<meta property="og:description" content="Lucca como Caçador em Branca de Neve e Espada em Don Quixote. Assista aos registros de 2025 e 2026.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://lucca-princeton.vercel.app/site-cinematografico/media/poster-abertura.jpg">
 <title>Lucca em Movimento | Filme e Apresentações</title>
 <link rel="stylesheet" href="/site-cinematografico/styles.css">
+<script src="/site.js" defer></script>
 <script src="/site-cinematografico/app.js" defer></script>
 </head>
 <body>
@@ -24,100 +25,100 @@
 </header>
 <main>
   <section class="hero" id="inicio" aria-labelledby="heroTitle">
-    <img class="hero-poster" src="/site-cinematografico/media/poster-abertura.jpg" alt="" fetchpriority="high">
-    <video class="hero-video" muted playsinline preload="metadata" poster="/site-cinematografico/media/poster-abertura.jpg" aria-hidden="true" tabindex="-1" src="/site-cinematografico/media/palco-vermelho.mp4"></video>
+    <img class="hero-poster" src="/site-cinematografico/media/poster-palco-vermelho.jpg" alt="" fetchpriority="high">
+    <video class="hero-video" muted playsinline preload="metadata" poster="/site-cinematografico/media/poster-palco-vermelho.jpg" aria-hidden="true" tabindex="-1" src="/site-cinematografico/media/palco-vermelho.mp4"></video>
     <div class="wrap"><div class="hero-content">
       <p class="eyebrow">Brasil → Princeton · Julho de 2027</p>
       <h1 id="heroTitle">LUCCA <em class="gold">EM</em><br>MOVIMENTO</h1>
-      <p class="hero-lead">Uma vida dedicada à dança.<br>Um sonho que atravessa fronteiras.</p>
-      <p class="hero-desc">Da Escola de Dança de São Paulo à Princeton Ballet School. Conheça a dança de Lucca Ferreira Cardoso e o próximo capítulo dessa trajetória.</p>
+      <p class="hero-lead">Branca de Neve e Don Quixote.</p>
+      <p class="hero-desc">Lucca Ferreira Cardoso como Caçador, em 2025, e Espada, em 2026.</p>
       <div class="hero-actions"><a class="btn" href="#filme-na-rolagem">Assistir ao filme ↓</a><a class="btn outline" href="#apoie">Apoiar Princeton 2027</a></div>
       <div class="cinema-controls" hidden><button id="cinemaPause" class="cinema-icon" type="button" aria-controls="inicio">Reproduzir abertura</button><button id="cinemaMotion" class="cinema-icon" type="button" aria-pressed="false">Reduzir efeitos</button><span class="cinema-note">Sem áudio automático</span></div>
-      <div class="hero-stat"><span>Bolsa de 100% para o curso</span><span>12 julho — 13 agosto 2027</span><span>Princeton, EUA</span></div>
+      <div class="hero-stat"><span>Bolsa de 100% para o curso</span><span>Julho de 2027</span><span>Princeton, EUA</span></div>
     </div></div>
   </section>
 
   <section class="film-section" id="filme-na-rolagem" aria-labelledby="filmTitle" tabindex="-1">
     <div class="wrap">
-      <div class="section-top"><div><p class="eyebrow">Lucca · Sequências de palco</p><h2 id="filmTitle">Entre no <em class="gold">movimento.</em></h2></div><a class="text-link" href="#movimento">Pular filme · Ver galeria ↓</a></div>
-      <p class="section-intro">Escolha uma das oito cenas e dê o play. Navegue no seu ritmo, sem depender da rolagem.</p>
-      <div class="film-frame"><video id="stagePlayer" controls playsinline preload="metadata" src="/site-cinematografico/media/solo-2025.mp4" poster="/site-cinematografico/media/poster-abertura.jpg" aria-labelledby="sceneTitle">Seu navegador não suporta vídeo.</video></div>
+      <div class="section-top"><div><p class="eyebrow">Registros de 2025 e 2026</p><h2 id="filmTitle">Selecione uma apresentação</h2></div><a class="text-link" href="#movimento">Pular filme · Ver galeria ↓</a></div>
+      <p class="section-intro">Escolha um trecho para assistir.</p>
+      <div class="film-frame"><video id="stagePlayer" controls playsinline preload="metadata" src="/site-cinematografico/media/solo-2025.mp4" poster="/site-cinematografico/media/poster-solo-2025.jpg" aria-labelledby="sceneTitle">Seu navegador não suporta vídeo.</video></div>
       <div class="player-feedback" id="filmFeedback" role="status" hidden></div>
       <div class="film-recovery" id="filmRecovery" hidden><button type="button" class="text-button" id="retryFilm">Tentar novamente</button><a class="text-link" id="galleryFallback" href="#apresentacao-1">Ver esta cena na galeria ↓</a></div>
-      <div class="film-caption"><div><p class="eyebrow" id="sceneMeta">Acervo · 2025</p><h3 id="sceneTitle">O palco como expressão</h3><p id="sceneDescription">Lucca em vermelho e preto, em uma sequência de giros e deslocamentos.</p></div>
+      <div class="film-caption"><div><p class="eyebrow" id="sceneMeta">Acervo · 2025</p><h3 id="sceneTitle">Branca de Neve · trecho 1 de 2</h3><p id="sceneDescription">Caçador · Academia Cristina Moreno · Teatro Frei Caneca</p></div>
         <div class="scene-navigation" hidden><p class="scene-counter" id="sceneCounter" role="status" aria-atomic="true">Cena 1 de 8</p><div class="scene-buttons"><button type="button" class="cinema-icon" id="previousScene" aria-controls="stagePlayer" disabled>← Anterior</button><button type="button" class="cinema-icon" id="nextScene" aria-controls="stagePlayer">Próxima →</button></div></div>
       </div>
       <ol class="chapters" aria-label="Escolher uma cena" hidden>
-<li><button type="button" class="chapter-button" data-scene="0" aria-controls="stagePlayer" aria-label="Cena 1: O palco como expressão" aria-current="true"><span>01</span> Expressão</button></li>
-<li><button type="button" class="chapter-button" data-scene="1" aria-controls="stagePlayer" aria-label="Cena 2: Mais giros, sem interromper o movimento"><span>02</span> Passagem solo</button></li>
-<li><button type="button" class="chapter-button" data-scene="2" aria-controls="stagePlayer" aria-label="Cena 3: A linguagem do movimento"><span>03</span> Giros e saltos</button></li>
-<li><button type="button" class="chapter-button" data-scene="3" aria-controls="stagePlayer" aria-label="Cena 4: Novos giros e saltos"><span>04</span> Novo solo</button></li>
-<li><button type="button" class="chapter-button" data-scene="4" aria-controls="stagePlayer" aria-label="Cena 5: A força de estar em cena"><span>05</span> Em cena</button></li>
-<li><button type="button" class="chapter-button" data-scene="5" aria-controls="stagePlayer" aria-label="Cena 6: Corpo e interpretação"><span>06</span> Interpretação</button></li>
-<li><button type="button" class="chapter-button" data-scene="6" aria-controls="stagePlayer" aria-label="Cena 7: A coreografia encontra seu final"><span>07</span> Finalização</button></li>
-<li><button type="button" class="chapter-button" data-scene="7" aria-controls="stagePlayer" aria-label="Cena 8: A arte compartilhada"><span>08</span> Elenco</button></li>
-      </ol>
-      <p class="disclaimer">Os vídeos preservam o enquadramento original das gravações. Os registros de 2026 incluem apresentações cujos personagens e bailarinos ainda estão em confirmação.</p>
+<li><button type="button" class="chapter-button" data-scene="0" aria-controls="stagePlayer" aria-label="Cena 1: Branca de Neve · trecho 1 de 2" aria-current="true"><span>01</span> Caçador · 1/2</button></li>
+<li><button type="button" class="chapter-button" data-scene="1" aria-controls="stagePlayer" aria-label="Cena 2: Branca de Neve · trecho 2 de 2"><span>02</span> Caçador · 2/2</button></li>
+<li><button type="button" class="chapter-button" data-scene="2" aria-controls="stagePlayer" aria-label="Cena 3: Don Quixote · trecho 1 de 6"><span>03</span> Espada · 1/6</button></li>
+<li><button type="button" class="chapter-button" data-scene="3" aria-controls="stagePlayer" aria-label="Cena 4: Don Quixote · trecho 2 de 6"><span>04</span> Espada · 2/6</button></li>
+<li><button type="button" class="chapter-button" data-scene="4" aria-controls="stagePlayer" aria-label="Cena 5: Don Quixote · trecho 3 de 6"><span>05</span> Espada · 3/6</button></li>
+<li><button type="button" class="chapter-button" data-scene="5" aria-controls="stagePlayer" aria-label="Cena 6: Don Quixote · trecho 4 de 6"><span>06</span> Espada · 4/6</button></li>
+<li><button type="button" class="chapter-button" data-scene="6" aria-controls="stagePlayer" aria-label="Cena 7: Don Quixote · trecho 5 de 6"><span>07</span> Espada · 5/6</button></li>
+<li><button type="button" class="chapter-button" data-scene="7" aria-controls="stagePlayer" aria-label="Cena 8: Don Quixote · trecho 6 de 6"><span>08</span> Espada · 6/6</button></li>
+</ol>
+
     </div>
   </section>
 
   <section class="media-zone" id="movimento" aria-labelledby="galleryTitle" tabindex="-1"><div class="wrap">
-    <div class="section-title"><p class="eyebrow">As apresentações · 2025–2026</p><h2 id="galleryTitle">Os movimentos contam <em class="gold">minha história.</em></h2><p>Explore os registros de palco, dos solos às cenas com o elenco. Cada apresentação pode ser assistida individualmente.</p></div>
+    <div class="section-title"><h2 id="galleryTitle">Espetáculos e créditos</h2><p>Caçador em <i>Branca de Neve</i>, com a Academia Cristina Moreno no Teatro Frei Caneca, em 2025. Espada em <i>Don Quixote</i>, como bailarino convidado do Studio Thais Magalhães, em 2026.</p></div>
     <div class="stage-gallery">
-<article class="media-card" id="apresentacao-1" data-description="Lucca em vermelho e preto, em uma sequência de giros e deslocamentos.">
-      <video controls playsinline preload="none" src="/site-cinematografico/media/solo-2025.mp4" poster="/site-cinematografico/media/poster-abertura.jpg" aria-labelledby="titulo-1">Seu navegador não suporta vídeo.</video>
+<article class="media-card" id="apresentacao-1" data-description="Caçador · Academia Cristina Moreno · Teatro Frei Caneca">
+      <video controls playsinline preload="none" src="/site-cinematografico/media/solo-2025.mp4" poster="/site-cinematografico/media/poster-solo-2025.jpg" aria-labelledby="titulo-1">Seu navegador não suporta vídeo.</video>
       <div class="media-feedback" hidden><p role="status">Não foi possível carregar esta apresentação. Verifique sua conexão e tente novamente.</p><button type="button" class="text-button retry-video">Tentar novamente</button></div>
-      <div class="info"><p class="eyebrow">Acervo · 2025<span class="duration"></span></p><h3 id="titulo-1">O palco como expressão</h3><p>Lucca em vermelho e preto, em uma sequência de giros e deslocamentos.</p></div>
+      <div class="info"><p class="eyebrow">Acervo · 2025<span class="duration"></span></p><h3 id="titulo-1">Branca de Neve · trecho 1 de 2</h3><p>Caçador · Academia Cristina Moreno · Teatro Frei Caneca</p></div>
     </article>
-<article class="media-card" id="apresentacao-2" data-description="Lucca em uma segunda passagem solo, da preparação à finalização.">
-      <video controls playsinline preload="none" src="/site-cinematografico/media/giros-2025-segunda-sequencia.mp4" poster="/site-cinematografico/media/poster-abertura.jpg" aria-labelledby="titulo-2">Seu navegador não suporta vídeo.</video>
+<article class="media-card" id="apresentacao-2" data-description="Caçador · Academia Cristina Moreno · Teatro Frei Caneca">
+      <video controls playsinline preload="none" src="/site-cinematografico/media/giros-2025-segunda-sequencia.mp4" poster="/site-cinematografico/media/poster-giros-2025-segunda-sequencia.jpg" aria-labelledby="titulo-2">Seu navegador não suporta vídeo.</video>
       <div class="media-feedback" hidden><p role="status">Não foi possível carregar esta apresentação. Verifique sua conexão e tente novamente.</p><button type="button" class="text-button retry-video">Tentar novamente</button></div>
-      <div class="info"><p class="eyebrow">Acervo · 2025<span class="duration"></span></p><h3 id="titulo-2">Mais giros, sem interromper o movimento</h3><p>Lucca em uma segunda passagem solo, da preparação à finalização.</p></div>
+      <div class="info"><p class="eyebrow">Acervo · 2025<span class="duration"></span></p><h3 id="titulo-2">Branca de Neve · trecho 2 de 2</h3><p>Caçador · Academia Cristina Moreno · Teatro Frei Caneca</p></div>
     </article>
-<article class="media-card" id="apresentacao-3" data-description="Uma sequência de solo com giros e saltos.">
-      <video controls playsinline preload="none" src="/site-cinematografico/media/solo-palco.mp4" poster="/site-cinematografico/media/poster-abertura.jpg" aria-labelledby="titulo-3">Seu navegador não suporta vídeo.</video>
+<article class="media-card" id="apresentacao-3" data-description="Espada · Bailarino convidado do Studio Thais Magalhães">
+      <video controls playsinline preload="none" src="/site-cinematografico/media/solo-palco.mp4" poster="/site-cinematografico/media/poster-solo-palco.jpg" aria-labelledby="titulo-3">Seu navegador não suporta vídeo.</video>
       <div class="media-feedback" hidden><p role="status">Não foi possível carregar esta apresentação. Verifique sua conexão e tente novamente.</p><button type="button" class="text-button retry-video">Tentar novamente</button></div>
-      <div class="info"><p class="eyebrow">Acervo · 2026<span class="duration"></span></p><h3 id="titulo-3">A linguagem do movimento</h3><p>Uma sequência de solo com giros e saltos.</p></div>
+      <div class="info"><p class="eyebrow">Acervo · 2026<span class="duration"></span></p><h3 id="titulo-3">Don Quixote · trecho 1 de 6</h3><p>Espada · Bailarino convidado do Studio Thais Magalhães</p></div>
     </article>
-<article class="media-card" id="apresentacao-4" data-description="Giros e saltos em uma segunda sequência de solo.">
-      <video controls playsinline preload="none" src="/site-cinematografico/media/giros-2026-solo-segunda-sequencia.mp4" poster="/site-cinematografico/media/poster-abertura.jpg" aria-labelledby="titulo-4">Seu navegador não suporta vídeo.</video>
+<article class="media-card" id="apresentacao-4" data-description="Espada · Bailarino convidado do Studio Thais Magalhães">
+      <video controls playsinline preload="none" src="/site-cinematografico/media/giros-2026-solo-segunda-sequencia.mp4" poster="/site-cinematografico/media/poster-giros-2026-solo-segunda-sequencia.jpg" aria-labelledby="titulo-4">Seu navegador não suporta vídeo.</video>
       <div class="media-feedback" hidden><p role="status">Não foi possível carregar esta apresentação. Verifique sua conexão e tente novamente.</p><button type="button" class="text-button retry-video">Tentar novamente</button></div>
-      <div class="info"><p class="eyebrow">Acervo · 2026<span class="duration"></span></p><h3 id="titulo-4">Novos giros e saltos</h3><p>Giros e saltos em uma segunda sequência de solo.</p></div>
+      <div class="info"><p class="eyebrow">Acervo · 2026<span class="duration"></span></p><h3 id="titulo-4">Don Quixote · trecho 2 de 6</h3><p>Espada · Bailarino convidado do Studio Thais Magalhães</p></div>
     </article>
-<article class="media-card" id="apresentacao-5" data-description="Deslocamentos, giros e finalização em cenário vermelho.">
-      <video controls playsinline preload="none" src="/site-cinematografico/media/palco-vermelho.mp4" poster="/site-cinematografico/media/poster-abertura.jpg" aria-labelledby="titulo-5">Seu navegador não suporta vídeo.</video>
+<article class="media-card" id="apresentacao-5" data-description="Espada · Bailarino convidado do Studio Thais Magalhães">
+      <video controls playsinline preload="none" src="/site-cinematografico/media/palco-vermelho.mp4" poster="/site-cinematografico/media/poster-palco-vermelho.jpg" aria-labelledby="titulo-5">Seu navegador não suporta vídeo.</video>
       <div class="media-feedback" hidden><p role="status">Não foi possível carregar esta apresentação. Verifique sua conexão e tente novamente.</p><button type="button" class="text-button retry-video">Tentar novamente</button></div>
-      <div class="info"><p class="eyebrow">Acervo · 2026<span class="duration"></span></p><h3 id="titulo-5">A força de estar em cena</h3><p>Deslocamentos, giros e finalização em cenário vermelho.</p></div>
+      <div class="info"><p class="eyebrow">Acervo · 2026<span class="duration"></span></p><h3 id="titulo-5">Don Quixote · trecho 3 de 6</h3><p>Espada · Bailarino convidado do Studio Thais Magalhães</p></div>
     </article>
-<article class="media-card" id="apresentacao-6" data-description="Uma sequência de palco que reúne movimento e interpretação.">
-      <video controls playsinline preload="none" src="/site-cinematografico/media/cena-contemporanea.mp4" poster="/site-cinematografico/media/poster-abertura.jpg" aria-labelledby="titulo-6">Seu navegador não suporta vídeo.</video>
+<article class="media-card" id="apresentacao-6" data-description="Espada · Bailarino convidado do Studio Thais Magalhães">
+      <video controls playsinline preload="none" src="/site-cinematografico/media/cena-contemporanea.mp4" poster="/site-cinematografico/media/poster-cena-contemporanea.jpg" aria-labelledby="titulo-6">Seu navegador não suporta vídeo.</video>
       <div class="media-feedback" hidden><p role="status">Não foi possível carregar esta apresentação. Verifique sua conexão e tente novamente.</p><button type="button" class="text-button retry-video">Tentar novamente</button></div>
-      <div class="info"><p class="eyebrow">Acervo · 2026<span class="duration"></span></p><h3 id="titulo-6">Corpo e interpretação</h3><p>Uma sequência de palco que reúne movimento e interpretação.</p></div>
+      <div class="info"><p class="eyebrow">Acervo · 2026<span class="duration"></span></p><h3 id="titulo-6">Don Quixote · trecho 4 de 6</h3><p>Espada · Bailarino convidado do Studio Thais Magalhães</p></div>
     </article>
-<article class="media-card" id="apresentacao-7" data-description="A passagem final de uma sequência coreográfica.">
-      <video controls playsinline preload="none" src="/site-cinematografico/media/finalizacao-palco-2026.mp4" poster="/site-cinematografico/media/poster-abertura.jpg" aria-labelledby="titulo-7">Seu navegador não suporta vídeo.</video>
+<article class="media-card" id="apresentacao-7" data-description="Espada · Bailarino convidado do Studio Thais Magalhães">
+      <video controls playsinline preload="none" src="/site-cinematografico/media/finalizacao-palco-2026.mp4" poster="/site-cinematografico/media/poster-finalizacao-palco-2026.jpg" aria-labelledby="titulo-7">Seu navegador não suporta vídeo.</video>
       <div class="media-feedback" hidden><p role="status">Não foi possível carregar esta apresentação. Verifique sua conexão e tente novamente.</p><button type="button" class="text-button retry-video">Tentar novamente</button></div>
-      <div class="info"><p class="eyebrow">Acervo · 2026<span class="duration"></span></p><h3 id="titulo-7">A coreografia encontra seu final</h3><p>A passagem final de uma sequência coreográfica.</p></div>
+      <div class="info"><p class="eyebrow">Acervo · 2026<span class="duration"></span></p><h3 id="titulo-7">Don Quixote · trecho 5 de 6</h3><p>Espada · Bailarino convidado do Studio Thais Magalhães</p></div>
     </article>
-<article class="media-card" id="apresentacao-8" data-description="Movimentos e interações do elenco em uma apresentação de palco.">
-      <video controls playsinline preload="none" src="/site-cinematografico/media/elenco.mp4" poster="/site-cinematografico/media/poster-abertura.jpg" aria-labelledby="titulo-8">Seu navegador não suporta vídeo.</video>
+<article class="media-card" id="apresentacao-8" data-description="Espada · Bailarino convidado do Studio Thais Magalhães">
+      <video controls playsinline preload="none" src="/site-cinematografico/media/elenco.mp4" poster="/site-cinematografico/media/poster-elenco.jpg" aria-labelledby="titulo-8">Seu navegador não suporta vídeo.</video>
       <div class="media-feedback" hidden><p role="status">Não foi possível carregar esta apresentação. Verifique sua conexão e tente novamente.</p><button type="button" class="text-button retry-video">Tentar novamente</button></div>
-      <div class="info"><p class="eyebrow">Acervo · 2026<span class="duration"></span></p><h3 id="titulo-8">A arte compartilhada</h3><p>Movimentos e interações do elenco em uma apresentação de palco.</p></div>
+      <div class="info"><p class="eyebrow">Acervo · 2026<span class="duration"></span></p><h3 id="titulo-8">Don Quixote · trecho 6 de 6</h3><p>Espada · Bailarino convidado do Studio Thais Magalhães</p></div>
     </article>
     </div>
-    <p class="disclaimer">Lucca foi identificado pela família no figurino vermelho e preto nos registros de 2025. Os personagens e bailarinos dos registros de novembro de 2026 ainda precisam de confirmação individual.</p>
+
   </div></section>
 
   <section id="historia" aria-labelledby="storyTitle" tabindex="-1"><div class="wrap two">
-    <div><p class="eyebrow">Por trás do palco</p><h2 id="storyTitle">Mais que uma apresentação. <em class="gold">Uma trajetória.</em></h2><p>Sou Lucca Ferreira Cardoso, bailarino em formação na Escola de Dança de São Paulo. O palco reúne tudo o que aprendi com estudo, ensaio e interpretação.</p><p>Conquistei uma bolsa integral para o programa intensivo da Princeton Ballet School em 2027. Este é o próximo capítulo de uma história que continua sendo escrita.</p><a class="btn outline" href="/#trajetoria">Conhecer minha trajetória ↗</a></div>
-    <blockquote class="story-quote"><p>Os movimentos contam o presente. Os próximos palcos vão contar o futuro.</p><cite>LUCCA · PORTFÓLIO ARTÍSTICO</cite></blockquote>
+    <div><h2 id="storyTitle">Sobre o Lucca</h2><p>Comecei a dançar aos seis anos. Hoje estudo na Escola de Dança de São Paulo e me preparo para seguir carreira como bailarino profissional.</p><a class="btn outline" href="/#trajetoria">Conhecer minha trajetória</a></div>
+    <div class="support-card"><h3>Princeton Ballet School</h3><p>Fui selecionado com bolsa integral para o curso de verão de 2027. A campanha da minha família ajuda a custear a viagem e a estadia nos Estados Unidos.</p><a class="text-link" href="/#apoiar">Conhecer a campanha</a></div>
   </div></section>
 
   <section class="support" id="apoie" aria-labelledby="supportTitle" tabindex="-1"><div class="wrap two">
-    <div><p class="eyebrow">O próximo capítulo · Princeton 2027</p><h2 id="supportTitle">O talento abriu uma porta. <em class="gold">Seu apoio ajuda a seguir.</em></h2><p>A bolsa integral cobre o curso. Passagens, hospedagem e permanência ainda precisam ser viabilizadas.</p><a class="btn" href="/#apoiar">Conhecer a campanha e seus custos ↗</a><p class="disclaimer">As informações financeiras e as atualizações do projeto estão concentradas no portfólio principal.</p></div>
-    <div class="support-card"><p class="eyebrow">Apoio direto por Pix</p><p class="pix" id="pix">552247298-74</p><button class="btn" type="button" id="copyPix" hidden>Copiar chave Pix</button><p class="copy-status" id="copyStatus" role="status"></p><p class="disclaimer">Confira o nome do destinatário antes de confirmar a transferência.</p><hr><h3>Continue acompanhando</h3><p>No portfólio você encontra repertório, trajetória e próximas apresentações.</p><a class="text-link" href="/#noticias">Acompanhar o Lucca ↗</a></div>
+    <div><h2 id="supportTitle">Apoie a viagem a Princeton</h2><p>A bolsa cobre o curso. A arrecadação ajuda com passagens, hospedagem, alimentação e outras despesas da viagem.</p><div class="support-actions"><a class="btn" href="https://www.vakinha.com.br/6567121">Contribuir pela Vakinha</a><a class="text-link" href="/#apoiar">Ver a campanha no portfólio</a></div></div>
+    <div class="support-card"><p class="eyebrow">Apoio direto por Pix</p><p class="pix" id="pix">552247298-74</p><button class="btn" type="button" id="copyPix" hidden>Copiar chave Pix</button><p class="copy-status" id="copyStatus" role="status"></p><p class="disclaimer">Confira o nome do destinatário antes de confirmar a transferência.</p></div>
   </div></section>
 </main>
-<footer><div class="wrap"><div>LUCCA FERREIRA CARDOSO · UMA VIDA EM MOVIMENTO<br><span>Projeto familiar independente; não é um site oficial das instituições citadas.</span></div><a class="text-link" href="/">← Voltar ao portfólio</a></div></footer>
+<footer><div class="wrap"><div>LUCCA FERREIRA CARDOSO · APRESENTAÇÕES<br><span>Projeto familiar independente; não é um site oficial das instituições citadas.</span></div><a class="text-link" href="/">← Voltar ao portfólio</a></div></footer>
 </body>
 </html>

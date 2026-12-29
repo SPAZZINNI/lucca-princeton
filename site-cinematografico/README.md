@@ -5,8 +5,9 @@ Página estática em `/site-cinematografico`, sem dependências nem etapa de bui
 ## Organização
 
 - `index.html`: abertura, filme com oito capítulos, galeria, apresentação do artista e campanha Princeton 2027.
-- `styles.css`: identidade azul-marinho/dourado, tipografia serifada e layouts responsivos.
-- `app.js`: menu móvel, seleção de cenas, controles de movimento, reprodução e tratamento de falhas.
+- `styles.css`: identidade azul-marinho/dourado, tipografia serifada e layouts responsivos, compartilhados com o portfólio.
+- `/site.js`: menu móvel, navegação por âncoras e cópia de Pix nas duas páginas.
+- `app.js`: seleção de cenas, controles de movimento, reprodução e tratamento de falhas.
 - `media/`: gravações existentes da família e capa de abertura. Nenhum vídeo foi reeditado nesta revisão.
 
 ## Navegação e vídeo
@@ -15,7 +16,9 @@ Os links locais usam âncoras nativas, com espaço para o cabeçalho fixo e tran
 
 Os vídeos de apresentação usam `object-fit: contain`, sem zoom ou transformação, e os textos ficam abaixo do quadro. A abertura mantém seu enquadramento atmosférico. O filme começa pausado; só a abertura decorativa tenta reproduzir automaticamente, sem áudio e respeitando a preferência por movimento reduzido. Apenas um vídeo toca por vez; vídeos fora de vista e páginas em segundo plano são pausados.
 
-As gravações de 2026 continuam identificadas como registros cujos personagens e bailarinos precisam de confirmação. Não foram inventados créditos, locais ou nomes de repertório.
+Créditos confirmados pela família: os dois registros de 2025 são de *Branca de Neve*, com Lucca como Caçador, pela Academia Cristina Moreno no Teatro Frei Caneca. Os seis registros de 2026 são de *Don Quixote*, com Lucca como Espada, bailarino convidado do Studio Thais Magalhães.
+
+Cada vídeo recebeu uma capa extraída do próprio arquivo, sem recortar o enquadramento. O player troca a capa junto com o trecho selecionado. Os vídeos originais permanecem intactos.
 
 Sem JavaScript, o conteúdo, os links e os controles nativos dos vídeos continuam disponíveis. O Pix fica visível para cópia manual.
 
@@ -39,4 +42,4 @@ Abra `http://127.0.0.1:8766/site-cinematografico/` e confira:
 
 ## Publicação
 
-O Vercel conectado à branch `main` serve os arquivos estáticos. Uma branch de alteração permite revisar a versão antes de integrar em `main`. A página principal e os arquivos de mídia não são alterados por esta revisão.
+O Vercel conectado à branch `main` serve os arquivos estáticos. Uma branch de alteração permite revisar a versão antes de integrar em `main`. O portfólio usa os mesmos estilos de base, com ajustes em `/portfolio.css`, e incorpora os créditos confirmados e a campanha oficial da Vakinha. Os arquivos MP4 não foram alterados.
