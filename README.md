@@ -1,12 +1,24 @@
 # Lucca — Rumo a Princeton 2027
 
-Site público da campanha artística de Lucca Ferreira Cardoso.
+Portfólio artístico permanente de Lucca Ferreira Cardoso e, em destaque para 2027, a campanha de apoio ao intensivo de verão da Princeton Ballet School.
 
 ## Publicação no Vercel
 Importe este repositório pelo painel Vercel, selecione **Other** como framework, mantenha a raiz do projeto e clique em Deploy. O arquivo `index.html` é a página inicial. Não é necessário executar build.
 
+## Organização do site — dezembro de 2026
+
+- `/`: **portfólio principal e ponto permanente de entrada**. Apresenta Lucca, histórico de formação, notícias/atualizações, projeto em destaque e central de apoio. A campanha de Princeton é um capítulo de 2027, não a identidade permanente do domínio.
+- `/site-cinematografico/`: **filme e apresentações reais**, experiência imersiva de rolagem e galeria do acervo familiar. Os links de saída orientam para a trajetória e campanha na página principal.
+- Navegação compartilhada: **Sobre · Trajetória · Novidades · Filme · Apoiar**, com retornos diretos aos trechos relevantes e sem duplicar a cronologia inteira em ambas as páginas.
+- Todos os vídeos exibidos na narrativa cinematográfica são apresentações de palco. A gravação da valsa foi retirada da experiência publicada, mas os originais permanecem arquivados no repositório.
+- A página de apoio informa que a bolsa cobre o curso, não as despesas da viagem. O Pix precisa ser conferido pelo doador no app bancário. Não há confirmação automática de pagamentos.
+
+### Evolução ao longo da carreira
+
+A arquitetura editorial está preparada para adicionar novas temporadas e notícias. A próxima evolução técnica planejada é administrar repertório, agenda, imagens, vídeos e novidades em um único CMS/banco de dados, mantendo a campanha de 2027 como conteúdo datado. **Esses recursos ainda não estão implementados.**
+
 ## Estado atual
-Esta é uma **versão pública inicial e independente** para viabilizar o primeiro deploy. Inclui história, trajetória, chamada de doações por Pix, meta em US$ com referência em reais, galeria ainda sem mídia publicada e compartilhamento semiautomático.
+As duas páginas públicas estão integradas em uma jornada: o portfólio reúne informações e a campanha, enquanto a experiência cinematográfica apresenta os vídeos reais e conduz ao portfólio. O acervo de vídeos ainda é atualizado via código do repositório, sem painel editorial.
 
 O portal completo desenvolvido anteriormente (v9) continua disponível no pacote de projeto da conversa. A migração integral da versão v9, com upload autenticado, banco de dados, acompanhamento efetivo de doações, vídeo e newsletter, **ainda não foi realizada neste repositório**.
 
