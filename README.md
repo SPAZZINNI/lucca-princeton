@@ -72,4 +72,8 @@ Onze vídeos autorizados pela família, publicados nos anos confirmados: V10 em 
 
 
 ### Edição de V11 — contemporâneo de 2025
-Por indicação da família, a versão exibida começa em 05:00 do registro original e mantém todo o restante, incluindo o solo indicado. Não foi feita identificação facial, reenquadramento ou corte adicional. O original fornecido permanece preservado fora do repositório; a versão integral anterior permanece no histórico Git.
+A primeira edição, substituída pela seleção abaixo, começava em 05:00 do registro original e mantinha todo o restante, incluindo o solo indicado. Essa primeira edição não aplicava reenquadramento ou cortes adicionais. O original fornecido permanece preservado fora do repositório; a versão integral anterior permanece no histórico Git.
+
+
+### V11 — destaques com enquadramento próximo
+A edição atual tem 48 segundos, com os intervalos 07:57–08:21 e 08:47–09:11 do original, em ordem cronológica. Os enquadramentos usam keyframes manuais por roupa, posição no palco e poses das referências fornecidas, com aproximações suaves no trecho à frente e planos mais abertos nos saltos e inversões. Não há reconhecimento facial nem alteração de velocidade. O áudio vem exclusivamente dos mesmos intervalos da apresentação, com fades curtos nos cortes. A capa já publicada foi mantida; as capturas de referência não foram publicadas. A duração e a decodificação completa de áudio e vídeo foram verificadas.
