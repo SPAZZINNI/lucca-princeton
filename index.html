@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Conheça a trajetória do bailarino Lucca Ferreira Cardoso e apoie sua formação na Princeton Ballet School em 2027.">
-<meta name="theme-color" content="#0b1c30"><title>Lucca Ferreira Cardoso — Rumo a Princeton 2027</title>
+<meta name="description" content="Conheça Lucca Ferreira Cardoso: formação, repertório, apresentações, vida artística e a campanha Princeton 2027.">
+<meta name="theme-color" content="#0b1c30"><title>Lucca Ferreira Cardoso | Bailarino · Portfólio Artístico</title>
 <style>
 :root{--navy:#0b1c30;--navy2:#142b44;--gold:#d9b879;--cream:#faf6ee;--ink:#182b3d;--muted:#647485}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--cream)}
@@ -27,21 +27,86 @@ section{padding:85px 0}.intro{text-align:center;max-width:760px;margin:0 auto 28
 footer{background:#081625;color:#c7d0dc;padding:45px 0;font-size:13px}footer a{text-decoration:underline}
 @media(max-width:800px){.hero .wrap,.two,.cards{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}nav{display:none}.hero{padding:50px 0}.illustration{min-height:300px}section{padding:60px 0}}
 @media(max-width:520px){.timeline{grid-template-columns:1fr}}
+
+/* Arquitetura unificada — portfólio permanente e filme de apresentações */
+:root{--navy:#071322;--navy2:#10243b;--gold:#e7c589;--cream:#faf6ee}
+header .wrap{max-width:1200px}
+header .brand{font-size:17px;letter-spacing:.035em;white-space:nowrap}
+header .brand b{font-weight:500;letter-spacing:.045em}
+header nav{gap:23px}
+.nav-support{font-size:12px;white-space:nowrap}
+.hero{padding:84px 0 82px;background:radial-gradient(circle at 81% 30%,#27475f 0,transparent 44%),#071322}
+.hero .wrap{grid-template-columns:1.02fr .98fr;gap:55px;align-items:center}
+.hero h1{font-size:clamp(3.2rem,5.8vw,6.1rem);letter-spacing:-.065em}
+.hero p{font-size:17px;line-height:1.6}
+.hero .hero-sub{font:italic clamp(20px,2.6vw,30px)/1.35 Georgia,serif;color:#f7e6c5;max-width:590px}
+.hero-credential{margin-top:34px;display:flex;gap:12px 25px;flex-wrap:wrap;color:#e2cfae;font-size:12px;border-top:1px solid #b493564f;padding-top:22px}
+.hero-film-link{display:block;position:relative;min-height:540px;border:1px solid #c7a56c66;background:#132033;overflow:hidden;border-radius:175px 175px 9px 9px;box-shadow:0 25px 80px #0007;isolation:isolate}
+.hero-film-link video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;z-index:-1}
+.hero-film-link:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#03101aea 0,transparent 58%);pointer-events:none}
+.hero-film-caption{position:absolute;bottom:30px;left:30px;right:28px;z-index:1;color:white;display:grid;gap:9px}
+.hero-film-caption span:first-child{font-size:10px;letter-spacing:.18em;color:#eac98b}
+.hero-film-caption strong{font:clamp(25px,3vw,35px)/1.1 Georgia,serif}
+.hero-film-caption .film-action{font-size:13px;color:#ffe2a7;margin-top:10px}
+.home-path{background:#0b1a2b;color:#f9f5eb;padding:0 0 6px}
+.path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding-top:0;padding-bottom:0}
+.path-card{padding:29px 30px;border-right:1px solid #d4b97f3e;display:grid;gap:8px;transition:background .2s}
+.path-card:hover,.path-card:focus-visible{background:#20354a}.path-card:last-child{border-right:0}
+.path-card .path-num{font-size:10px;color:#d9ba81;letter-spacing:.2em}.path-card strong{font:24px Georgia,serif}
+.path-card>span:last-child{font-size:13px;color:#ccd3d8}
+.text-link{display:inline-block;margin-top:8px;padding-bottom:5px;border-bottom:1px solid #a98e55;color:#846221;font-weight:700}
+.film-bridge{padding:95px 0;background:#071322;color:#fff}
+.film-bridge-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.film-bridge h2{color:#fff;font-size:clamp(36px,4.6vw,64px);letter-spacing:-.045em}.film-bridge h2 em{color:#e7c589}
+.film-bridge p{color:#d3dce4;max-width:560px;font-size:17px;margin-bottom:26px}
+.film-bridge-video{display:block;position:relative;border:1px solid #bd9e6c82;height:370px;background:#132034;overflow:hidden}
+.film-bridge-video video{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.film-bridge-video:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#040b17ac,transparent 55%)}
+.film-bridge-video>span{position:absolute;bottom:23px;left:25px;z-index:1;color:#fce6b7;font-size:14px}
+.story{scroll-margin-top:80px}#trajetoria,#noticias,#apoiar{scroll-margin-top:84px}
+button:focus-visible,a:focus-visible{outline:3px solid #d9b879;outline-offset:3px}
+@media(max-width:900px){header nav{gap:11px}.hero .wrap{grid-template-columns:1fr 1fr;gap:28px}.hero-film-link{min-height:420px}.film-bridge-grid{gap:28px}}
+@media(max-width:700px){header .wrap{padding:12px 20px;gap:12px;flex-wrap:wrap}header .brand{font-size:14px}header nav{order:3;width:100%;justify-content:space-between;font-size:12px;flex-wrap:nowrap;overflow:auto;padding-bottom:2px}.nav-support{font-size:11px}.hero{padding:55px 0}.hero .wrap{grid-template-columns:1fr}.hero h1{font-size:clamp(3rem,11vw,4.5rem)}.hero-film-link{min-height:360px;border-radius:140px 140px 9px 9px}.path-grid{grid-template-columns:1fr}.path-card{border-right:0;border-bottom:1px solid #d4b97f3e}.film-bridge-grid{grid-template-columns:1fr}.film-bridge{padding:70px 0}.film-bridge-video{height:290px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="#">LUCCA <b>2027</b></a><nav><a href="#historia">Minha história</a><a href="#trajetoria">Trajetória</a><a href="#galeria">Galeria</a><a href="#noticias">Notícias</a><a href="#apoiar">Apoiar</a><a href="#compartilhar">Compartilhar</a></nav><a class="btn" href="#apoiar">Contribuir</a></div></header>
+<header><div class="wrap"><a class="brand" href="/" aria-label="Início do portfólio">LUCCA <b>FERREIRA CARDOSO</b></a><nav aria-label="Menu principal"><a href="#historia">Sobre</a><a href="#trajetoria">Trajetória</a><a href="#noticias">Novidades</a><a href="/site-cinematografico/">O filme</a></nav><a class="btn nav-support" href="#apoiar">Apoie Princeton 2027</a></div></header>
 <main>
-<section class="hero"><div class="wrap"><div><div class="eyebrow">Do Brasil para o mundo · 2027</div><h1>Um sonho que <em style="color:var(--gold)">ganhou asas.</em></h1><p>Oi! Sou o Lucca Ferreira Cardoso, tenho 15 anos e sonho em ser bailarino profissional. Conquistei uma bolsa integral para estudar no intensivo de verão da Princeton Ballet School. Agora preciso de ajuda para chegar até lá.</p><div class="actions"><a class="btn" href="#apoiar">Faça parte desse sonho</a><a class="btn secondary" href="#historia">Conheça minha história</a><a class="btn secondary" href="/site-cinematografico/">Experiência cinematográfica ↗</a></div><small>12 de julho a 13 de agosto de 2027 · Princeton Ballet School</small></div><div class="illustration" aria-label="Espaço reservado para foto original do Lucca"><div><div class="monogram">LC</div><small>Lucca Ferreira Cardoso<br>Portfólio de dança · foto em atualização</small></div></div></div></section>
+<section class="hero" id="inicio"><div class="wrap">
+<div class="hero-copy"><span class="eyebrow">Portfólio artístico · São Paulo, Brasil</span><h1>Lucca Ferreira<br><em style="color:var(--gold)">Cardoso.</em></h1>
+<p class="hero-sub">Um bailarino em formação. Uma história construída a cada movimento.</p>
+<p>Da Escola de Dança de São Paulo aos palcos, da primeira audição internacional à oportunidade de estudar em Princeton. Este é um espaço para acompanhar minha trajetória — hoje e nos próximos capítulos.</p>
+<div class="actions"><a class="btn" href="/site-cinematografico/">▶ Entre na minha história</a><a class="btn secondary" href="#trajetoria">Conheça a trajetória</a></div>
+<div class="hero-credential"><span>EDASP · Formação artística</span><span>Bolsa integral de estudos · Princeton 2027</span></div></div>
+<a class="hero-film-link" href="/site-cinematografico/" aria-label="Assistir experiência cinematográfica de Lucca">
+<video autoplay muted loop playsinline preload="metadata" poster="/site-cinematografico/media/poster-abertura.jpg" aria-hidden="true"><source src="/site-cinematografico/media/solo-2025.mp4" type="video/mp4"></video>
+<div class="hero-film-caption"><span>FILME INTERATIVO · EXPERIÊNCIA IMERSIVA</span><strong>Veja a dança antes das palavras.</strong><span class="film-action">Assistir à história ↗</span></div></a>
+</div></section>
+<section class="home-path"><div class="wrap path-grid">
+<a href="/site-cinematografico/" class="path-card"><span class="path-num">01 · SENTIR</span><strong>Assista ao filme</strong><span>Entre nos palcos e conheça Lucca em movimento. ↗</span></a>
+<a href="#trajetoria" class="path-card"><span class="path-num">02 · CONHECER</span><strong>Acompanhe a carreira</strong><span>Formação, repertório e próximas conquistas. ↓</span></a>
+<a href="#apoiar" class="path-card"><span class="path-num">03 · FAZER PARTE</span><strong>Apoie Princeton 2027</strong><span>Entenda o projeto e como contribuir. ↓</span></a>
+</div></section>
 <section id="meta"><div class="wrap"><div class="intro"><div class="eyebrow">Nossa campanha</div><h2>Uma oportunidade conquistada. Uma viagem por realizar.</h2><p class="muted">A bolsa cobre 100% do curso (US$ 3.200). Passagens, hospedagem, alimentação, transporte e outras despesas ainda precisam de apoio.</p></div><div class="cards"><div class="card"><div class="muted">Meta de referência</div><div class="stat">US$ 10.000</div><small class="muted">Valor preliminar; sujeito ao orçamento definitivo.</small></div><div class="card"><div class="muted">Equivalente estimado em reais</div><div id="brl" class="stat">Consultando...</div><small id="rate" class="muted">Conversão informativa, sem IOF e tarifas.</small></div><div class="card"><div class="muted">Doações confirmadas e publicadas</div><div class="stat">R$ 0,00</div><div class="bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><div class="fill"></div></div><small class="muted">Painel financeiro ainda não conectado; o valor exibido não é saldo bancário em tempo real.</small></div></div></div></section>
-<section id="historia" class="story"><div class="wrap two"><div><div class="eyebrow">Minha história</div><h2>A dança faz parte de quem eu sou.</h2><p>Comecei a estudar dança ainda criança e desde então venho me dedicando à técnica clássica, à dança contemporânea e à interpretação. Estudo na Escola de Dança de São Paulo (EDASP), vinculada à Fundação Theatro Municipal de São Paulo.</p><p>Participei de espetáculos como <i>O Quebra-Nozes</i>, <i>Dom Quixote</i>, <i>Branca de Neve</i> e apresentações da Virada Cultural. Na minha primeira audição internacional, fui aprovado no Summer Intensive Training Program 2027 com bolsa integral por mérito artístico.</p><p>Quero aproveitar essa oportunidade para crescer como artista e levar comigo o carinho de quem acredita em mim.</p></div><div class="quote">“Meu sonho é construir uma carreira no balé clássico e contemporâneo. Cada pessoa que me apoia faz parte desse caminho.”<p style="font:14px system-ui;color:var(--gold)">— Lucca</p></div></div></section>
-<section id="trajetoria"><div class="wrap"><div class="intro"><div class="eyebrow">Portfólio artístico</div><h2>Minha trajetória</h2></div><div class="timeline"><article><b>2022</b><h3>Primeiros palcos</h3><p><i>Piratas do Caribe</i> e <i>Dançando na Chuva</i>.</p></article><article><b>2024–25</b><h3>Repertório</h3><p><i>O Quebra-Nozes</i>, <i>Branca de Neve</i> e <i>Dom Quixote</i>.</p></article><article><b>2026</b><h3>EDASP e Virada Cultural</h3><p>Formação em dança e apresentações em São Paulo.</p></article><article><b>2027</b><h3>Princeton</h3><p>Treinamento intensivo de cinco semanas com bolsa integral conquistada.</p></article></div></div></section>
-<section id="galeria" class="media"><div class="wrap"><div class="intro"><div class="eyebrow">Lucca em movimento</div><h2>Fotos e vídeos</h2><p class="muted">Os arquivos reais serão publicados aqui após configurar a galeria com armazenamento permanente.</p></div><div class="cards"><div class="card"><div class="placeholder">Vídeo / foto em preparação</div><h3>Balé clássico</h3><p class="muted">Repertório e apresentações.</p></div><div class="card"><div class="placeholder">Vídeo / foto em preparação</div><h3>Dança contemporânea</h3><p class="muted">Virada Cultural e outras apresentações.</p></div><div class="card"><div class="placeholder">Vídeo / foto em preparação</div><h3>Minha história</h3><p class="muted">Momentos da formação artística.</p></div></div></div></section>
-<section id="noticias"><div class="wrap"><div class="intro"><div class="eyebrow">Acompanhe</div><h2>Notícias e eventos</h2><p class="muted">Novidades, apresentações e etapas do projeto Princeton 2027 serão divulgadas aqui. O cadastro para recebimento por e-mail será ativado após integração com um serviço de envio e consentimento.</p></div><div class="card"><h3>Princeton Ballet School — 2027 Summer Intensive</h3><p>O Lucca recebeu uma bolsa integral por mérito artístico para o treinamento previsto de 12 de julho a 13 de agosto de 2027.</p></div></div></section>
-<section id="apoiar" class="donate"><div class="wrap"><div class="intro"><div class="eyebrow">Faça parte</div><h2>Ajude o Lucca a chegar a Princeton</h2><p>Qualquer valor pode ajudar com os custos da viagem. Compartilhar essa campanha também faz diferença.</p></div><div class="cards"><div class="card"><h3>Contribua por Pix</h3><div class="pix" id="pix">552247298-74</div><p>Copie a chave e faça a transferência no seu aplicativo bancário. Confira o nome do recebedor antes de confirmar.</p><button class="btn" id="copyPix">Copiar chave Pix</button></div><div class="card"><h3>Vakinha</h3><p>Se preferir apoiar pela plataforma Vakinha, o link oficial será divulgado aqui após o cadastro.</p><span class="muted">Link ainda não cadastrado</span></div><div class="card"><h3>Patrocínio e parcerias</h3><p>Empresas podem apoiar a formação do Lucca com recursos, passagens, hospedagem ou serviços. O contato de patrocínio será disponibilizado em breve.</p></div></div></div></section>
+<section id="historia" class="story"><div class="wrap two"><div><div class="eyebrow">Sobre o artista</div><h2>Uma carreira que está apenas começando.</h2>
+<p>Sou Lucca Ferreira Cardoso, estudante da Escola de Dança de São Paulo (EDASP), vinculada à Fundação Theatro Municipal. A dança clássica, a criação contemporânea e a interpretação fazem parte de minha formação.</p>
+<p>Ao longo dos anos participei de produções como <i>O Quebra-Nozes</i>, <i>Dom Quixote</i> e <i>Branca de Neve</i>. Em 2026, fui selecionado com bolsa integral para o programa intensivo de verão de 2027 da Princeton Ballet School.</p>
+<p>Quero usar este espaço como um diário da minha vida artística: novos papéis, repertórios, aprendizados e oportunidades — muito além de uma única temporada.</p>
+<a href="/site-cinematografico/#filme-na-rolagem" class="text-link">Conheça minha arte em movimento ↗</a></div>
+<div class="quote">“Cada palco é um novo começo.”<p style="font:14px system-ui;color:var(--gold)">Lucca Ferreira Cardoso · Portfólio artístico</p></div></div></section>
+<section id="trajetoria"><div class="wrap"><div class="intro"><div class="eyebrow">A jornada continua</div><h2>Trajetória e repertório</h2><p class="muted">Este histórico será ampliado a cada nova temporada, apresentação e conquista artística.</p></div><div class="timeline"><article><b>2022</b><h3>Primeiros palcos</h3><p><i>Piratas do Caribe</i> e <i>Dançando na Chuva</i>.</p></article><article><b>2024–25</b><h3>Repertório</h3><p><i>O Quebra-Nozes</i>, <i>Branca de Neve</i> e <i>Dom Quixote</i>.</p></article><article><b>2026</b><h3>EDASP e Virada Cultural</h3><p>Formação em dança e apresentações em São Paulo.</p></article><article><b>2027</b><h3>Princeton</h3><p>Treinamento intensivo de cinco semanas com bolsa integral conquistada.</p></article></div></div></section>
+<section id="galeria" class="film-bridge"><div class="wrap film-bridge-grid">
+<div><span class="eyebrow">O cinema encontra o palco</span><h2>Não basta contar.<br>É preciso <em>sentir.</em></h2>
+<p>Nos vídeos, os movimentos, a interpretação e a presença em cena contam o que nenhuma biografia consegue traduzir. Reunimos as apresentações reais em uma experiência que acompanha sua rolagem.</p>
+<a class="btn" href="/site-cinematografico/#filme-na-rolagem">▶ Ver o filme interativo</a></div>
+<a class="film-bridge-video" href="/site-cinematografico/#movimento" aria-label="Abrir galeria de apresentações do Lucca"><video autoplay muted loop playsinline preload="metadata" poster="/site-cinematografico/media/poster-abertura.jpg" aria-hidden="true"><source src="/site-cinematografico/media/palco-vermelho.mp4" type="video/mp4"></video><span>Explorar apresentações ↗</span></a>
+</div></section>
+<section id="noticias"><div class="wrap"><div class="intro"><div class="eyebrow">Vida artística em evolução</div><h2>Próximos capítulos</h2><p class="muted">Aqui ficarão novidades sobre apresentações, formação, repertórios e projetos futuros. A inscrição para atualizações por e-mail será disponibilizada somente quando o serviço estiver configurado.</p></div><div class="card"><h3>Princeton Ballet School — 2027 Summer Intensive</h3><p>O Lucca recebeu uma bolsa integral por mérito artístico para o treinamento previsto de 12 de julho a 13 de agosto de 2027.</p></div></div></section>
+<section id="apoiar" class="donate"><div class="wrap"><div class="intro"><div class="eyebrow">Projeto em destaque · 2027</div><h2>Uma bolsa conquistada. Uma viagem por realizar.</h2><p>O curso foi conquistado por mérito artístico. A campanha busca viabilizar passagens, hospedagem, alimentação e transporte durante as cinco semanas em Princeton. O portfólio continuará acompanhando a carreira do Lucca depois dessa etapa.</p></div><div class="cards"><div class="card"><h3>Contribua por Pix</h3><div class="pix" id="pix">552247298-74</div><p>Copie a chave e faça a transferência no seu aplicativo bancário. Confira o nome do recebedor antes de confirmar.</p><button class="btn" id="copyPix">Copiar chave Pix</button></div><div class="card"><h3>Vakinha</h3><p>Se preferir apoiar pela plataforma Vakinha, o link oficial será divulgado aqui após o cadastro.</p><span class="muted">Link ainda não cadastrado</span></div><div class="card"><h3>Patrocínio e parcerias</h3><p>Empresas podem apoiar a formação do Lucca com recursos, passagens, hospedagem ou serviços. O contato de patrocínio será disponibilizado em breve.</p></div></div></div></section>
 <section id="compartilhar"><div class="wrap"><div class="intro"><div class="eyebrow">Multiplique o sonho</div><h2>Compartilhe a campanha</h2><p>Escolha a rede social e confirme o compartilhamento. Em Instagram e TikTok, utilize a opção nativa do seu aparelho ou copie a mensagem.</p></div><div class="share-list"><button id="whatsapp">WhatsApp</button><button id="telegram">Telegram</button><button id="facebook">Facebook</button><button id="native">Compartilhar em outros apps</button><button id="copyLink">Copiar link</button><button id="copyText">Copiar mensagem</button></div><p id="shareStatus" class="muted" role="status"></p></div></section>
 </main>
-<footer><div class="wrap"><strong>LUCCA · RUMO A PRINCETON 2027</strong><p>Campanha familiar de apoio à formação artística. Esta página não representa a Princeton Ballet School, a EDASP nem a Fundação Theatro Municipal.</p><p>Este site é uma versão pública inicial. Os recursos administrativos, a conciliação financeira e os disparos de mensagens exigem implantação adicional.</p></div></footer>
+<footer><div class="wrap"><strong>LUCCA FERREIRA CARDOSO · PORTFÓLIO ARTÍSTICO</strong><p>Campanha familiar de apoio à formação artística. Esta página não representa a Princeton Ballet School, a EDASP nem a Fundação Theatro Municipal.</p><p>Campanha Princeton 2027: o acompanhamento financeiro automático, o cadastro e o envio de atualizações ainda dependem de implantação.</p></div></footer>
 <script>
 (()=>{'use strict';const pix='552247298-74';const fmt=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n);
 const copy=async text=>{try{await navigator.clipboard.writeText(text);return true}catch(e){return false}};
