@@ -8,7 +8,7 @@ Importe este repositório pelo painel Vercel, selecione **Other** como framework
 ## Organização do site — dezembro de 2026
 
 - `/`: **portfólio principal e ponto permanente de entrada**. Apresenta Lucca, histórico de formação, notícias/atualizações, projeto em destaque e central de apoio. A campanha de Princeton é um capítulo de 2027, não a identidade permanente do domínio.
-- `/site-cinematografico/`: **filme e apresentações reais**, experiência imersiva de rolagem e galeria do acervo familiar. Os links de saída orientam para a trajetória e campanha na página principal.
+- `/site-cinematografico/`: **filme e apresentações reais**, player com oito capítulos selecionáveis, rolagem livre e galeria do acervo familiar. Os vídeos preservam o enquadramento original, com navegação acessível em computador e celular. Os links de saída orientam para a trajetória e campanha na página principal.
 - Navegação compartilhada: **Sobre · Trajetória · Novidades · Filme · Apoiar**, com retornos diretos aos trechos relevantes e sem duplicar a cronologia inteira em ambas as páginas.
 - Todos os vídeos exibidos na narrativa cinematográfica são apresentações de palco. A gravação da valsa foi retirada da experiência publicada, mas os originais permanecem arquivados no repositório.
 - A página de apoio informa que a bolsa cobre o curso, não as despesas da viagem. O Pix precisa ser conferido pelo doador no app bancário. Não há confirmação automática de pagamentos.
