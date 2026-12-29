@@ -34,7 +34,7 @@
 .repertoire li{padding:12px 0;border-bottom:1px solid #c8bda9;font:italic 21px/1.4 Georgia,serif}
 .role-list{margin:0}.role-list>div{padding:16px 0;border-bottom:1px solid #c8bda9}.role-list dt{font:26px Georgia,serif}.role-list dd{margin:8px 0 0;color:var(--muted-ink)}
 .timeline-section{padding-top:0}
-.trajectory-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px;padding-block:12px;position:sticky;top:var(--header-height);z-index:8;background:var(--cream)}
+.trajectory-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:24px;padding-block:12px;position:sticky;top:var(--header-height);z-index:8;background:var(--cream)}
 .trajectory-nav a{min-width:0;border:1px solid #b7a58b;padding:18px 20px;display:grid;gap:6px;background:#fffcf6;min-height:104px}
 .trajectory-nav strong{font:30px Georgia,serif;color:#76531b}
 .trajectory-nav span{font-size:14px;color:var(--muted-ink)}
@@ -88,3 +88,7 @@
 @media(max-width:1000px){.home-hero-grid{gap:32px}.about-grid{gap:40px}.princeton-grid{gap:36px}.timeline-event{grid-template-columns:minmax(0,1fr) 230px;gap:24px}}
 @media(max-width:800px){.home-hero{padding-top:calc(var(--header-height) + 48px)}.home-hero-grid{grid-template-columns:1fr;gap:36px}.home-hero h1{font-size:clamp(3.1rem,8vw,4.8rem)}.home-intro{max-width:42ch}.home-next{max-width:62ch}.home-stage{max-width:680px}.about-grid,.princeton-grid{grid-template-columns:1fr;gap:36px}.repertoire{max-width:600px}.trajectory-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.course-facts>div{grid-template-columns:100px 1fr}}
 @media(max-width:600px){.home-hero{padding-bottom:48px}.home-hero h1{font-size:clamp(2.65rem,10vw,3.8rem)}.home-intro{font-size:23px}.home-facts{margin-top:32px;gap:12px 22px}.home-actions .btn{flex-grow:1}.timeline-event{grid-template-columns:1fr;padding:20px}.trajectory-nav a{padding:16px;min-height:100px}.event-facts>div{grid-template-columns:1fr;gap:2px}.event-facts{gap:14px}.donation-panel{padding:24px}.campaign-budget{padding:20px}.course-facts>div{grid-template-columns:1fr;gap:4px}}
+
+.archive-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.archive-videos figure{margin:0;min-width:0}.archive-videos video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#010409}.archive-videos figcaption{font-size:14px;line-height:1.6;padding-top:12px}.archive-videos a{display:block;color:#76531b}.archive-photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.archive-photos a{color:#76531b;font-size:14px}.archive-photos img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:var(--night);margin-bottom:8px}.timeline-event h5{font:24px Georgia,serif;margin:0 0 20px}
+@media(max-width:800px){.trajectory-nav{display:flex;overflow-x:auto;scrollbar-width:thin}.trajectory-nav a{flex:0 0 150px}.archive-photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.archive-videos{grid-template-columns:1fr}}

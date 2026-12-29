@@ -45,3 +45,12 @@ O portfólio não exibe saldo arrecadado nem progresso fictício. A meta de R$ 5
 
 ## Privacidade
 Não inclua documentos pessoais, credenciais, senhas ou chaves privadas no repositório. O projeto não deve receber dados sensíveis de doadores sem base legal e controles apropriados.
+
+### Acervo de 2018
+Estreia em La Fille mal gardée, Academia Cristina Moreno, Teatro Frei Caneca, em 09/12/2018. O período inclui oito fotos únicas e dois vídeos integrais com áudio original, otimizados para reprodução web. Os arquivos fornecidos permanecem preservados fora do repositório. A data da estreia foi reconfirmada pela família como 09/12/2018. As legendas dos registros usam apenas o ano.
+
+### Acervo de 2021
+Cinema, Academia Cristina Moreno, em 12/12/2021. Participação de Lucca em balé e sapateado, conforme informado pela família. Dois vídeos completos, em ordem dos horários dos arquivos fornecidos, com áudio AAC preservado sem recodificação. As legendas não associam uma modalidade específica a cada vídeo. O local não foi informado.
+
+### Acervo de 2022
+Cinema, em 12/11/2022, Teatro J. Safra, Academia Cristina Moreno. Piratas do Caribe no balé (Lucca usa a única bandana preta, conforme identificação fornecida pela família) e Minions no sapateado. Os vídeos fornecidos foram associados pelas cenas: VID_20221112_195216.mp4 a Piratas do Caribe e VID_20221112_193350.mp4 a Minions. Uma foto de Minions acompanha os registros. A entrada genérica anterior de 2022 foi substituída pelos dados confirmados pela família.

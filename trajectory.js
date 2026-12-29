@@ -13,10 +13,11 @@
   else addEventListener('resize', measureNavigation);
 
   function selectYear(selected) {
-    years.forEach(year => { year.hidden = year !== selected; });
+    years.forEach(year => { year.hidden = year !== selected; if (year.hidden) year.querySelectorAll("video").forEach(video => video.pause()); });
     links.forEach(link => {
       if (link.hash === `#${selected.id}`) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
+      if (link.hasAttribute('aria-current')) navigation.scrollLeft += link.getBoundingClientRect().left - navigation.getBoundingClientRect().left - (navigation.clientWidth - link.clientWidth) / 2;
     });
   }
   function yearFor(target) {
@@ -49,6 +50,8 @@
     selected.focus({ preventScroll: true });
     selected.scrollIntoView({ behavior: 'auto', block: 'start' });
   });
+  document.querySelectorAll('video').forEach(video => video.addEventListener('play', () => document.querySelectorAll('video').forEach(other => { if (other !== video) other.pause(); })));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) document.querySelectorAll('video').forEach(video => video.pause()); });
   addEventListener('popstate', () => syncLocation(true));
   addEventListener('hashchange', () => syncLocation(true));
 })();
