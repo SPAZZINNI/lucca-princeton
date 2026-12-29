@@ -121,6 +121,23 @@ body{background:#050a12}
 .scene-thumb video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 @media(max-width:700px){.stage-only{height:550svh}.stage-gallery{grid-template-columns:1fr}.stage-gallery>.media-feature{grid-column:1}.stage-film-clip{object-position:center}}
 @media(prefers-reduced-motion:reduce){.stage-film-clip{transition:none}}
+
+/* V16 – correção de fundo preto, transições e profundidade vertical */
+.stage-only{height:470svh;min-height:2200px;background:#091322}
+.stage-film-stack{transform-origin:center center;will-change:transform;backface-visibility:hidden;background:#102238;transition:transform .12s linear}
+.stage-film-fallback{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;object-position:center 43%;z-index:0;filter:brightness(.76) saturate(.9)}
+.stage-film-clip{opacity:0;visibility:visible;z-index:1;object-fit:cover;object-position:center center;transition:opacity .55s ease;will-change:opacity}
+.stage-film-clip.active{z-index:3;opacity:0}
+.stage-film-clip.active.is-ready{opacity:1}
+.stage-film-clip:not(.active){opacity:0;pointer-events:none}
+.scroll-film-tint{background:linear-gradient(90deg,rgba(3,8,18,.7),rgba(3,8,18,.15) 67%,rgba(3,8,18,.23)),linear-gradient(180deg,rgba(3,8,18,.62),transparent 27%,transparent 62%,rgba(3,8,18,.85))}
+.scroll-film-step{will-change:opacity,transform;transition:opacity .45s ease,transform .48s cubic-bezier(.2,.65,.2,1)}
+.scroll-film-step:not(.active){transform:translate3d(0,34px,0);opacity:0}
+.scroll-film-step.active{transform:translate3d(0,0,0);opacity:1}
+.scroll-film-sticky{background:#112439}
+.scroll-film-bottom{z-index:7}
+@media(max-width:700px){.stage-only{height:410svh;min-height:1700px}.stage-film-stack{transform-origin:center 40%}.stage-film-clip{object-position:48% center}}
+@media(prefers-reduced-motion:reduce){.stage-film-stack{transform:none!important;transition:none}.stage-film-clip{transition:none}.scroll-film-step{transition:none}}
 </style></head>
 <body><div id="cinemaProgress" class="cinema-progress" aria-hidden="true"></div><div class="cinema-grain" aria-hidden="true"></div>
 <header><nav><a href="/" class="logo" aria-label="Ir ao início">LUCCA <span>2027</span></a><div class="menu"><a href="#historia">Minha história</a><a href="#trajetoria">Trajetória</a><a href="#movimento">Em movimento</a><a href="#apoie">Apoie</a></div><a class="btn navbtn" href="#apoie">Contribuir</a></nav></header>
@@ -129,11 +146,11 @@ body{background:#050a12}
 <div class="wrap"><div class="hero-content"><span class="eyebrow">Brasil → Princeton · Julho de 2027</span><h1>LUCCA <em class="gold">EM</em><br>MOVIMENTO</h1><p class="hero-lead">Uma vida dedicada à dança. Um sonho que atravessa fronteiras.</p><p class="hero-desc">Sou Lucca Ferreira Cardoso, tenho 15 anos, estudo na Escola de Dança de São Paulo e conquistei uma bolsa integral para o programa intensivo da Princeton Ballet School.</p><div class="hero-actions"><a class="btn" href="#movimento">Assista aos meus movimentos ↗</a><a class="btn outline" href="#apoie">Ajude minha viagem</a></div>
 <div class="cinema-controls"><button id="cinemaPause" class="cinema-icon" type="button" aria-pressed="true">Ⅱ Pausar abertura</button><button id="cinemaMotion" class="cinema-icon" type="button" aria-pressed="false">✦ Reduzir efeitos</button><span class="cinema-note">Cinco registros de palco · sem áudio automático</span></div><div class="hero-stat"><span>✦ Bolsa de 100% para o curso</span><span>✦ 12 julho — 13 agosto 2027</span><span>✦ Princeton, EUA</span></div></div></div><span class="scroll-label">Role para descobrir ↓</span></section>
 
-<section class="scroll-film stage-only" id="filme-na-rolagem" aria-label="Cinco cenas de apresentações de palco acompanhando a rolagem"><div class="scroll-film-sticky"><div class="stage-film-stack"><video class="stage-film-clip active" data-scene="0" src="/site-cinematografico/media/solo-2025.mp4" preload="auto" muted playsinline loop aria-label="O palco como expressão"></video>
-<video class="stage-film-clip" data-scene="1" src="/site-cinematografico/media/solo-palco.mp4" preload="metadata" muted playsinline loop aria-label="A linguagem do movimento"></video>
-<video class="stage-film-clip" data-scene="2" src="/site-cinematografico/media/palco-vermelho.mp4" preload="metadata" muted playsinline loop aria-label="A força de estar em cena"></video>
-<video class="stage-film-clip" data-scene="3" src="/site-cinematografico/media/cena-contemporanea.mp4" preload="metadata" muted playsinline loop aria-label="Corpo e interpretação"></video>
-<video class="stage-film-clip" data-scene="4" src="/site-cinematografico/media/elenco.mp4" preload="metadata" muted playsinline loop aria-label="A arte compartilhada"></video></div><div class="scroll-film-tint"></div><div class="scroll-film-head"><span class="eyebrow">Lucca · Apresentações de palco</span></div><div class="scroll-film-end">ROLE PARA AVANÇAR AS CENAS</div><div class="scroll-film-caption" aria-live="off"><div class="scroll-film-step active" data-scene="0"><h2>O palco como expressão</h2><p>Lucca identificado no figurino vermelho e preto.</p></div><div class="scroll-film-step" data-scene="1"><h2>A linguagem do movimento</h2><p>Registro de espetáculo da família.</p></div><div class="scroll-film-step" data-scene="2"><h2>A força de estar em cena</h2><p>Luz, interpretação e presença de palco.</p></div><div class="scroll-film-step" data-scene="3"><h2>Corpo e interpretação</h2><p>Coreografia registrada em novembro.</p></div><div class="scroll-film-step" data-scene="4"><h2>A arte compartilhada</h2><p>Outros momentos das apresentações.</p></div></div><div class="scroll-film-error" id="scrollFilmError" role="status">Caso a reprodução falhe, abra os vídeos na galeria abaixo.</div><div class="scroll-film-bottom"><div class="scroll-film-meter"><span id="scrollFilmMeter"></span></div><div class="scroll-film-controls"><button type="button" class="scroll-film-btn" id="scrollFilmPlay" aria-pressed="false">▶ Reproduzir esta cena</button><span class="cinema-note">Role para avançar e voltar entre os espetáculos</span></div><span class="scroll-film-number" id="scrollFilmCounter">01 / 05</span></div></div></section>
+<section class="scroll-film stage-only" id="filme-na-rolagem" aria-label="Cinco cenas de apresentações de palco acompanhando a rolagem"><div class="scroll-film-sticky"><div class="stage-film-stack"><img class="stage-film-fallback" src="/site-cinematografico/media/poster-abertura.jpg" alt="" aria-hidden="true" loading="eager"><video class="stage-film-clip active" data-scene="0" src="/site-cinematografico/media/solo-2025.mp4" preload="auto" muted playsinline loop aria-label="O palco como expressão"></video>
+<video class="stage-film-clip" data-scene="1" src="/site-cinematografico/media/solo-palco.mp4" preload="auto" muted playsinline loop aria-label="A linguagem do movimento"></video>
+<video class="stage-film-clip" data-scene="2" src="/site-cinematografico/media/palco-vermelho.mp4" preload="auto" muted playsinline loop aria-label="A força de estar em cena"></video>
+<video class="stage-film-clip" data-scene="3" src="/site-cinematografico/media/cena-contemporanea.mp4" preload="auto" muted playsinline loop aria-label="Corpo e interpretação"></video>
+<video class="stage-film-clip" data-scene="4" src="/site-cinematografico/media/elenco.mp4" preload="auto" muted playsinline loop aria-label="A arte compartilhada"></video></div><div class="scroll-film-tint"></div><div class="scroll-film-head"><span class="eyebrow">Lucca · Apresentações de palco</span></div><div class="scroll-film-end">ROLE PARA AVANÇAR AS CENAS</div><div class="scroll-film-caption" aria-live="off"><div class="scroll-film-step active" data-scene="0"><h2>O palco como expressão</h2><p>Lucca identificado no figurino vermelho e preto.</p></div><div class="scroll-film-step" data-scene="1"><h2>A linguagem do movimento</h2><p>Registro de espetáculo da família.</p></div><div class="scroll-film-step" data-scene="2"><h2>A força de estar em cena</h2><p>Luz, interpretação e presença de palco.</p></div><div class="scroll-film-step" data-scene="3"><h2>Corpo e interpretação</h2><p>Coreografia registrada em novembro.</p></div><div class="scroll-film-step" data-scene="4"><h2>A arte compartilhada</h2><p>Outros momentos das apresentações.</p></div></div><div class="scroll-film-error" id="scrollFilmError" role="status">Caso a reprodução falhe, abra os vídeos na galeria abaixo.</div><div class="scroll-film-bottom"><div class="scroll-film-meter"><span id="scrollFilmMeter"></span></div><div class="scroll-film-controls"><button type="button" class="scroll-film-btn" id="scrollFilmPlay" aria-pressed="false">▶ Reproduzir esta cena</button><span class="cinema-note">Role para avançar e voltar entre os espetáculos</span></div><span class="scroll-film-number" id="scrollFilmCounter">01 / 05</span></div></div></section>
 <section class="scene-nav" aria-label="Selecionar apresentações de palco"><div class="wrap"><div class="scene-header"><div><div class="eyebrow">Galeria selecionada</div><h2>O palco é o protagonista.</h2></div><p>Trechos reais das apresentações do acervo familiar, prontos para assistir.</p></div><div class="scene-grid"><button class="scene-tile" type="button" data-film="/site-cinematografico/media/solo-2025.mp4" data-title="O palco como expressão" data-caption="Apresentação de palco · 2025"><div class="scene-thumb"><video muted playsinline preload="metadata" src="/site-cinematografico/media/solo-2025.mp4" aria-hidden="true"></video></div><span class="scene-overlay"><span><small>Cena 01 · 2025</small><strong>O palco como expressão</strong></span><span class="play-ring">▶</span></span></button><button class="scene-tile" type="button" data-film="/site-cinematografico/media/solo-palco.mp4" data-title="A linguagem do movimento" data-caption="Apresentação de palco · 2026"><div class="scene-thumb"><video muted playsinline preload="metadata" src="/site-cinematografico/media/solo-palco.mp4" aria-hidden="true"></video></div><span class="scene-overlay"><span><small>Cena 02 · 2026</small><strong>A linguagem do movimento</strong></span><span class="play-ring">▶</span></span></button><button class="scene-tile" type="button" data-film="/site-cinematografico/media/palco-vermelho.mp4" data-title="A força de estar em cena" data-caption="Apresentação de palco · 2026"><div class="scene-thumb"><video muted playsinline preload="metadata" src="/site-cinematografico/media/palco-vermelho.mp4" aria-hidden="true"></video></div><span class="scene-overlay"><span><small>Cena 03 · 2026</small><strong>A força de estar em cena</strong></span><span class="play-ring">▶</span></span></button></div></div></section>
 <div class="cinema-divider" aria-hidden="true"><span>A arte transforma cada passo em uma história.</span></div>
 <section id="historia"><div class="wrap two"><div class="reveal"><div class="eyebrow">Capítulo 01 · A origem</div><h2>O começo de <em class="gold">uma paixão.</em></h2><p>Desde pequeno, a dança faz parte da minha vida. Foram anos de ensaios, aulas e apresentações que me ensinaram disciplina e a emoção de estar em cena.</p><p>Estudo na Escola de Dança de São Paulo (EDASP), vinculada à Fundação Theatro Municipal. Quero me tornar um bailarino profissional de balé clássico e contemporâneo.</p><p>Na minha primeira audição internacional, recebi uma notícia que mudou meus planos: uma bolsa de estudos de <strong>100% sobre o curso</strong> da Princeton Ballet School, nos Estados Unidos.</p></div><div class="story-quote reveal"><p>O próximo passo da minha história pode começar em Princeton.</p><small class="gold">LUCCA FERREIRA CARDOSO · 2027</small></div></div></section>
@@ -197,22 +214,78 @@ if(reduce){document.body.classList.add("motion-off");toggle?.setAttribute("aria-
 <style>.motion-off .reveal{opacity:1!important;transform:none!important;transition:none!important}.motion-off .cinema-grain{display:none}.motion-off .scene-tile img{transition:none}</style>
 
 <script>
+/* V16 — Rolagem cinematográfica sem telas vazias. */
 (()=>{"use strict";
-const area=document.getElementById("filme-na-rolagem");if(!area)return;
-const clips=Array.from(area.querySelectorAll(".stage-film-clip")),texts=Array.from(area.querySelectorAll(".scroll-film-step")),meter=document.getElementById("scrollFilmMeter"),counter=document.getElementById("scrollFilmCounter"),btn=document.getElementById("scrollFilmPlay"),err=document.getElementById("scrollFilmError");
-let active=-1,playing=false,raf=0,lastSeek=0,lastTarget=-1;
-const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-function update(){const rect=area.getBoundingClientRect(),range=Math.max(1,area.offsetHeight-innerHeight),progress=clamp(-rect.top/range,0,.999999),i=clamp(Math.floor(progress*clips.length),0,clips.length-1),local=progress*clips.length-i;
-meter.style.width=(progress*100).toFixed(1)+"%";counter.textContent=String(i+1).padStart(2,"0")+" / 05";
-if(rect.bottom<0||rect.top>innerHeight){clips.forEach(v=>v.pause());playing=false;btn.textContent="▶ Reproduzir esta cena";btn.setAttribute("aria-pressed","false");return;}
-if(i!==active){clips.forEach((v,k)=>{v.classList.toggle("active",k===i);if(k!==i)v.pause()});texts.forEach((v,k)=>v.classList.toggle("active",k===i));active=i;playing=false;btn.textContent="▶ Reproduzir esta cena";btn.setAttribute("aria-pressed","false");lastTarget=-1;}
-const v=clips[i];if(!playing&&Number.isFinite(v.duration)&&v.duration>.1&&performance.now()-lastSeek>100){const target=clamp(local*(v.duration-.12),0,v.duration-.12);if(Math.abs(target-lastTarget)>.06){try{v.currentTime=target;lastTarget=target;lastSeek=performance.now()}catch(e){}}}
+const area=document.getElementById("filme-na-rolagem");
+if(!area)return;
+const clips=Array.from(area.querySelectorAll(".stage-film-clip"));
+const stack=area.querySelector(".stage-film-stack");
+const words=Array.from(area.querySelectorAll(".scroll-film-step"));
+const meter=document.getElementById("scrollFilmMeter");
+const counter=document.getElementById("scrollFilmCounter");
+const button=document.getElementById("scrollFilmPlay");
+const error=document.getElementById("scrollFilmError");
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let active=0,scrolling=false,lastScroll=0,scrollEnd=0,raf=0,userPaused=false,entered=false;
+clips.forEach((v,i)=>{
+ v.muted=true;v.loop=true;v.playsInline=true;v.preload="auto";v.setAttribute("poster","/site-cinematografico/media/poster-abertura.jpg");
+ v.addEventListener("error",()=>{if(i===active) error.classList.add("visible")});
+ v.addEventListener("canplay",()=>{if(i===active){v.classList.add("is-ready");error.classList.remove("visible");}});
+ v.addEventListener("playing",()=>{v.classList.add("is-ready")});
+ if(i<2)v.load();
+});
+function activate(index){
+ if(index===active && entered)return;
+ const previous=clips[active];
+ active=index;entered=true;
+ const next=clips[index];next.classList.add("active");
+ words.forEach((el,i)=>el.classList.toggle("active",i===index));
+ clips.forEach((v,i)=>{if(i!==index){v.classList.remove("active");v.pause();}});
+ if(previous&&previous!==next)previous.pause();
+ if(!userPaused && !reduce)next.play().catch(()=>{});
+ if(index+1<clips.length){const upcoming=clips[index+1];upcoming.preload="auto";}
 }
-function request(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;update()})}
-document.addEventListener("scroll",request,{passive:true});window.addEventListener("resize",request,{passive:true});
-clips.forEach(v=>{v.addEventListener("loadedmetadata",request);v.addEventListener("error",()=>{if(v===clips[active])err.classList.add("visible")})});
-btn.addEventListener("click",()=>{const v=clips[active];if(!v)return;if(playing){v.pause();playing=false;btn.textContent="▶ Reproduzir esta cena";btn.setAttribute("aria-pressed","false");update();return;}v.muted=true;v.play().then(()=>{playing=true;btn.textContent="Ⅱ Pausar cena";btn.setAttribute("aria-pressed","true");err.classList.remove("visible")}).catch(()=>err.classList.add("visible"))});
-update();
+function frame(){
+ raf=0;
+ const rect=area.getBoundingClientRect();
+ const travel=Math.max(1,area.offsetHeight-window.innerHeight);
+ const p=clamp(-rect.top/travel,0,.999999);
+ const n=clips.length;
+ const page=p*n;
+ const idx=clamp(Math.floor(page),0,n-1);
+ const local=page-idx;
+ const visible=rect.bottom>0&&rect.top<innerHeight;
+ meter.style.width=(p*100).toFixed(2)+"%";
+ counter.textContent=String(idx+1).padStart(2,"0")+" / "+String(n).padStart(2,"0");
+ area.style.setProperty("--film-depth",String(p));
+ area.style.setProperty("--scene-depth",String(local));
+ if(!reduce && stack){
+  // Movement is downward through the image, not a freeze-frame seek.
+  const down=local*7;
+  stack.style.transform="translate3d(0,"+(-down).toFixed(2)+"%,0) scale("+(1.065+local*.06).toFixed(4)+")";
+ }
+ if(!visible){
+  clips.forEach(v=>v.pause());
+  entered=false;
+  return;
+ }
+ if(idx!==active||!entered)activate(idx);
+ if(!userPaused&&!reduce && clips[idx].paused)clips[idx].play().catch(()=>{});
+}
+function schedule(){if(raf)return;raf=requestAnimationFrame(frame);}
+document.addEventListener("scroll",()=>{lastScroll=performance.now();scrolling=true;schedule();},{passive:true});
+addEventListener("resize",schedule,{passive:true});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)clips.forEach(v=>v.pause());else schedule()});
+button.addEventListener("click",()=>{
+ userPaused=!userPaused;
+ button.textContent=userPaused?"▶ Retomar cena":"Ⅱ Pausar cena";
+ button.setAttribute("aria-pressed",String(!userPaused));
+ if(userPaused)clips[active].pause();
+ else clips[active].play().catch(()=>{error.classList.add("visible")});
+});
+if(reduce){userPaused=true;button.textContent="▶ Reproduzir cena";}
+frame();
 })();
 </script>
 <script>
