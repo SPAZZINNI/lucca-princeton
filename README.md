@@ -65,3 +65,7 @@ Todos os registros disponíveis de 2018 a 2026 têm players nativos dentro do re
 - 05/12/2024: O Quebra-Nozes, no Theatro Municipal de São Paulo, pela Escola de Dança de São Paulo (EDASP), da Fundação Theatro Municipal.
 - 14/12/2024: Don Quixote, no Teatro Frei Caneca, pela Academia Cristina Moreno.
 Os dois registros têm players nativos na trajetória, sem links externos. A foto fornecida é apresentada como registro da montagem em dezembro de 2024; a data da apresentação permanece 05/12/2024 conforme informada pela família, sem usar a data do nome da foto como data de apresentação. Papéis específicos não foram informados. Originais preservados; as cópias web mantêm o áudio e a duração completa.
+
+
+### Registros complementares fornecidos por WhatsApp
+Onze vídeos autorizados pela família, publicados nos anos confirmados: V10 em 2019; V02 em 2024; V01 e V11 em 2025; V03, V04, V05, V06, V08, V12 e V13 em 2026. V07 e V09 foram excluídos da seleção. As datas de transferência do WhatsApp não são datas de apresentação; dia, mês, escola e teatro só aparecem quando confirmados. Os vídeos são completos, com áudio original preservado e controles nativos. V02 e V08 tiveram a orientação corrigida. Os originais permanecem preservados fora do repositório.
