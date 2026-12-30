@@ -93,3 +93,11 @@ O erro Pedido inválido foi reproduzido no navegador com uma chave fictícia e u
 - Modal Brevo preparado para chave Standard Supabase - acesso admin Lucca, validade padrão de um ano (expira antes se 90 dias inativa). Criação e gravação no Supabase não executadas pelo assistente.
 - Não confundir chave SMTP com API comum ou MCP. SMTP será usado apenas pelo Supabase para os links de autenticação.
 - Publicação do admin e ativação pública aguardam teste de login, revisão final e validação Turnstile em produção.
+
+## SMTP e teste de acesso administrativo
+- Família criou a chave SMTP e salvou pessoalmente no Supabase; configuração SMTP ativa e senha armazenada confirmadas na interface.
+- Primeiro teste falhou: log Auth 525 5.7.1 Unauthorized IP address. IP 3.146.231.249 identificado na Brevo no mesmo horário, ASN Amazon.
+- Família confirmou explicitamente autorização desse IP. Endereço adicionado à lista autorizada; bloqueio SMTP para outros IPs continua ativo.
+- Novo pedido de login aceito na prévia. Brevo registrou Your sign-in link como delivered às 18:40:17 -03:00 de 30/12/2026 para o administrador correto.
+- Entrada interativa no painel ainda depende da família abrir o link na mesma aba que fez a solicitação, porque o fluxo PKCE guarda o verificador na sessionStorage. Não reenviar automaticamente.
+- Nenhuma publicação feita nesta etapa.
