@@ -10,6 +10,19 @@ test('local secret intake rejects non-local hosts, cross-origin posts and invali
  assert.equal((await call(handler,{method:'POST',body:'nonce=incorrect'})).code,403);
  assert.equal((await call(handler,{method:'POST',body:'nonce='+encodeURIComponent('é'.repeat(64))})).code,403);
 });
+test('Turnstile intake validates both keys and preserves the Brevo configuration',async()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'lucca-turnstile-test-'));const file=path.join(dir,'.env.local');
+ const nonce='c'.repeat(64),site='TEST_SITE_'+'x'.repeat(30),secret='TEST_SECRET_'+'y'.repeat(30);
+ try{
+  fs.writeFileSync(file,'BREVO_API_KEY=existing_test_key\n');const handler=createLocalSetup({envFile:file,nonce});
+  const invalid=await call(handler,{method:'POST',body:new URLSearchParams({nonce,service:'turnstile',turnstileSite:site}).toString()});
+  assert.equal(invalid.code,400);assert.equal(fs.readFileSync(file,'utf8'),'BREVO_API_KEY=existing_test_key\n');
+  const result=await call(handler,{method:'POST',body:new URLSearchParams({nonce,service:'turnstile',turnstileSite:site,turnstileSecret:secret}).toString()});
+  assert.equal(result.code,200);assert.ok(!result.html.includes(secret));
+  const saved=fs.readFileSync(file,'utf8');assert.ok(saved.includes('TURNSTILE_SECRET_KEY='+secret));assert.ok(saved.includes('BREVO_API_KEY=existing_test_key'));
+  assert.ok(!(await call(handler)).html.includes(secret));
+ }finally{fs.unlinkSync(file);fs.rmdirSync(dir);}
+});
 test('local key stays in ignored configuration and is never echoed in responses',async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'lucca-setup-test-'));const file=path.join(dir,'.env.local');
  const nonce='b'.repeat(64),key='TEST_ONLY_NOT_A_REAL_KEY_'+'x'.repeat(40);

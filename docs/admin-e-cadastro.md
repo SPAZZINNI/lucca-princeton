@@ -74,3 +74,22 @@ O painel permite criar e editar notícias, agenda e novos registros de apresenta
 
 ## Correção do formulário local
 O erro Pedido inválido foi reproduzido no navegador com uma chave fictícia e um arquivo de teste isolado. A política Referrer-Policy no-referrer fazia o navegador enviar Origin: null em navegação POST, recusada pelo controle de origem. A página local agora usa same-origin, mantendo a exigência de origem local exata e nonce. O teste de navegador posterior salvou apenas a chave fictícia no arquivo temporário e confirmou a origem local correta. Os 16 testes automatizados passaram. A chave real da família ainda não foi salva ou validada na Brevo.
+
+## Retomada com domínio próprio — 30/12/2026
+- Domínio principal do site: https://luccafcardoso.com. Gmail mantido como remetente e contato. WhatsApp adiado.
+- Supabase Site URL atualizado para o novo domínio e retorno exato https://luccafcardoso.com/admin/ adicionado; nenhum novo administrador foi concedido.
+- Chave Brevo real já salva e validada; lista e template existentes reutilizados.
+- Nova tentativa única de teste autorizada no chat: HTTP 400 invalid_parameter, mensagem An active DOI template does not exist. Não houve aceite da API para envio.
+- Corrigido template ID 1 com tag optin e link {{ params.DOIurl }}, conforme endpoint DOI da API, sem envio. GET posterior validou o modelo atualizado. O antigo placeholder era o de formulários nativos Brevo.
+- Widget Turnstile preparado no painel Cloudflare, modo gerenciado, hostname luccafcardoso.com, pré-liberação desativada. Criação ainda depende da família, pois emite credencial secreta.
+- Formulário local /__setup agora recebe as duas chaves Turnstile sem exibir nem sobrescrever a chave Brevo; nunca publicado.
+- Produção ainda sem o admin/cadastro novo; falta concluir Turnstile, validar envio e login interativo e revisar a prévia antes de publicar.
+
+## Validação do cadastro e produção preparada
+- As duas chaves Turnstile foram salvas pela família no formulário local. Presença conferida sem exibir valores.
+- Família autorizou um novo teste: DOI HTTP 201. Consulta posterior registrou delivered em 30/12/2026 às 18:30:15 -03:00. Confirmação do link pelo destinatário ainda pendente.
+- Família autorizou transmissão das configurações à Vercel. Dez variáveis importadas e salvas como Secret, apenas Production; nenhum redeploy iniciado. Arquivo temporário de importação removido.
+- Tentativa de login na prévia retornou falha; Supabase ainda sem SMTP personalizado. Preparado formulário SMTP com Gmail remetente, smtp-relay.brevo.com:587, usuário SMTP exibido pela Brevo. Não salvo; campo Password depende da nova chave SMTP criada pessoalmente pela família.
+- Modal Brevo preparado para chave Standard Supabase - acesso admin Lucca, validade padrão de um ano (expira antes se 90 dias inativa). Criação e gravação no Supabase não executadas pelo assistente.
+- Não confundir chave SMTP com API comum ou MCP. SMTP será usado apenas pelo Supabase para os links de autenticação.
+- Publicação do admin e ativação pública aguardam teste de login, revisão final e validação Turnstile em produção.

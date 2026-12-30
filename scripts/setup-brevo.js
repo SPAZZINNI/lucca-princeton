@@ -49,8 +49,8 @@ async function main() {
       let template = templates.find(t => (t.name || t.templateName) === 'Lucca - confirmar cadastro');
       if (!template) template = await api('/smtp/templates', 'POST', {
         templateName: 'Lucca - confirmar cadastro', subject: 'Confirme seu cadastro para acompanhar Lucca',
-        sender: { name: 'Lucca em Movimento', email: senderEmail }, replyTo: senderEmail, isActive: true,
-        htmlContent: '<!doctype html><html lang="pt-BR"><body style="margin:0;background:#0c1622;color:#f4ecdf;font-family:Arial,sans-serif"><div style="max-width:560px;margin:40px auto;padding:32px"><h1 style="font-family:Georgia,serif">Lucca em Movimento</h1><p>Você solicitou receber notícias, novidades e informações sobre as apresentações de Lucca nos canais que escolheu.</p><p>Confirme que foi você:</p><p><a href="{{ doubleoptin }}" style="display:inline-block;padding:16px 22px;background:#d8b77c;color:#081222;text-decoration:none">Confirmar meu cadastro</a></p><p>Se você não fez esse pedido, ignore esta mensagem. O cadastro não será confirmado.</p><p>Até o próximo palco,<br>Família de Lucca</p></div></body></html>'
+        sender: { name: 'Lucca em Movimento', email: senderEmail }, replyTo: senderEmail, isActive: true, tag: 'optin',
+        htmlContent: '<!doctype html><html lang="pt-BR"><body style="margin:0;background:#0c1622;color:#f4ecdf;font-family:Arial,sans-serif"><div style="max-width:560px;margin:40px auto;padding:32px"><h1 style="font-family:Georgia,serif">Lucca em Movimento</h1><p>Você solicitou receber notícias, novidades e informações sobre as apresentações de Lucca nos canais que escolheu.</p><p>Confirme que foi você:</p><p><a href="{{ params.DOIurl }}" style="display:inline-block;padding:16px 22px;background:#d8b77c;color:#081222;text-decoration:none">Confirmar meu cadastro</a></p><p>Se você não fez esse pedido, ignore esta mensagem. O cadastro não será confirmado.</p><p>Até o próximo palco,<br>Família de Lucca</p></div></body></html>'
       });
       process.env.BREVO_DOI_TEMPLATE_ID = String(template.id);
     }
@@ -60,7 +60,7 @@ async function main() {
   if (!Number.isSafeInteger(listId) || listId < 1 || !Number.isSafeInteger(templateId) || templateId < 1) throw new Error('A conta está acessível. Execute node scripts/setup-brevo.js --prepare para preparar lista e confirmação.');
   await api('/contacts/lists/' + listId);
   const template = await api('/smtp/templates/' + templateId);
-  if (!template.isActive || !template.doiTemplate) throw new Error('O template precisa estar ativo e ser reconhecido pela Brevo como Double Opt-In. Revise o template antes da ativação.');
+  if (!template.isActive || !template.doiTemplate || template.tag !== 'optin' || !template.htmlContent?.includes('{{ params.DOIurl }}')) throw new Error('O template precisa estar ativo e ser reconhecido pela Brevo como Double Opt-In. Revise o template antes da ativação.');
   if (prepare) writeSetting('BREVO_DOI_TEMPLATE_ID', templateId);
   console.log('Conta, lista e template de confirmação verificados. IDs salvos em .env.local. Nenhuma mensagem foi enviada.');
   console.log('O WhatsApp só deve ser habilitado após a vinculação Business e a revisão dos modelos e créditos.');
