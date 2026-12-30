@@ -2,6 +2,7 @@
   'use strict';
   const hero = document.querySelector('.hero-video');
   if (!hero) return;
+  hero.muted = true;
   const button = document.getElementById('cinemaPause');
   const motion = document.getElementById('cinemaMotion');
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
