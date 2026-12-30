@@ -20,6 +20,7 @@
 <script src="/trajectory.js" defer></script>
 <link rel="stylesheet" href="/art-direction.css">
 <link rel="stylesheet" href="/floating-support.css">
+<link rel="stylesheet" href="/news-signup.css">
 </head>
 <body class="portfolio-page">
 <a class="skip-link" href="#historia">Pular para o conteúdo</a>
@@ -27,7 +28,7 @@
   <nav class="site-nav" aria-label="Navegação principal">
     <a class="logo" href="/" aria-label="Lucca Ferreira Cardoso — início">Lucca <span>Ferreira Cardoso</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteMenu" hidden>Menu</button>
-    <div class="menu" id="siteMenu"><a href="/#inicio">Início</a><a href="/#historia">Sobre</a><a href="/#trajetoria">Trajetória</a><a href="/site-cinematografico/">Apresentações</a><a href="/#apoiar">Princeton 2027</a></div>
+    <div class="menu" id="siteMenu"><a href="/#inicio">Início</a><a href="/#historia">Sobre</a><a href="/#trajetoria">Trajetória</a><a href="/site-cinematografico/">Apresentações</a><a href="/#noticias">Novidades</a><a href="/#apoiar">Princeton 2027</a></div>
     <a class="btn navbtn" href="/#apoiar">Apoiar Lucca</a>
   </nav>
 </header>
@@ -225,10 +226,21 @@
     </div>
   </section>
 
-  <section class="princeton-section" id="apoiar" aria-labelledby="princetonTitle" tabindex="-1">
+    <section class="news-signup" id="noticias" aria-labelledby="newsTitle" tabindex="-1"><div class="wrap news-signup-grid">
+    <div class="news-signup-copy"><p class="section-label">Continue acompanhando</p><h2 id="newsTitle">Os próximos<br>movimentos.</h2><p>Notícias, novidades, shows e apresentações de Lucca. Um convite para acompanhar cada novo capítulo dessa trajetória.</p><p class="news-signup-note">Escolha como quer acompanhar Lucca quando o cadastro estiver disponível.</p></div>
+    <form class="news-signup-form" id="cadastro" aria-label="Cadastro para receber novidades de Lucca" aria-describedby="signupAvailability">
+      <h3>Receba novidades de Lucca</h3>
+      <label for="signupName">Nome</label><input disabled id="signupName" name="name" autocomplete="given-name" maxlength="100" placeholder="Como podemos chamar você?">
+      <label for="signupEmail">E-mail</label><input disabled id="signupEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="voce@exemplo.com">
+      <label for="signupPhone">WhatsApp <span>(opcional)</span></label><input disabled id="signupPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="DDD + número">
+      <label class="news-consent"><input disabled type="checkbox" name="consent"><span>Quero receber notícias, novidades e informações sobre as apresentações de Lucca.</span></label>
+      <button class="btn" type="button" disabled>Cadastro em preparação</button><p id="signupAvailability" class="news-signup-note" role="status">O cadastro será ativado assim que o canal de envio estiver conectado. Nenhum dado é enviado nesta prévia.</p>
+    </form>
+  </div></section>
+<section class="princeton-section" id="apoiar" aria-labelledby="princetonTitle" tabindex="-1">
     <div class="wrap princeton-grid">
       <div class="princeton-copy">
-        <div class="news-anchor" id="noticias" tabindex="-1"><p class="kicker">Próximo curso</p><h2 id="princetonTitle">Princeton 2027</h2></div>
+        <div class="news-anchor"><p class="kicker">Próximo curso</p><h2 id="princetonTitle">Princeton 2027</h2></div>
         <p>Conquistei uma bolsa integral para o curso de verão da Princeton Ballet School, nos Estados Unidos. Em Princeton, quero aperfeiçoar minha técnica e representar o Brasil em uma experiência de formação internacional.</p>
         <dl class="course-facts"><div><dt>Período</dt><dd>Julho de 2027</dd></div><div><dt>Bolsa</dt><dd>100% do curso</dd></div><div><dt>Campanha</dt><dd>Passagens, hospedagem, alimentação e outras despesas da viagem</dd></div></dl>
         <div class="campaign-budget" id="meta"><span>Meta da campanha na Vakinha</span><p><strong>R$ 55.000</strong></p><p>A bolsa cobre o curso. Minha família está arrecadando recursos para a viagem e a estadia.</p><a class="text-link" href="https://www.vakinha.com.br/6567121">Acompanhar a arrecadação</a></div>
@@ -247,7 +259,7 @@
     </div>
   </section>
 </main>
-<footer><div class="wrap footer-content"><div><a class="footer-brand" href="/">Lucca em Movimento</a><p>Lucca Ferreira Cardoso · Ballet</p><p class="footer-note">Portfólio artístico e projeto familiar Princeton 2027.<br>Site independente, sem vínculo oficial com as instituições citadas.</p></div><nav aria-label="Navegação do rodapé"><a href="/#historia">Sobre Lucca</a><a href="/#trajetoria">Trajetória</a><a href="/site-cinematografico/">Apresentações</a><a href="/#apoiar">Princeton 2027</a></nav></div></footer>
+<footer><div class="wrap footer-content"><div><a class="footer-brand" href="/">Lucca em Movimento</a><p>Lucca Ferreira Cardoso · Ballet</p><p class="footer-note">Portfólio artístico e projeto familiar Princeton 2027.<br>Site independente, sem vínculo oficial com as instituições citadas.</p></div><nav aria-label="Navegação do rodapé"><a href="/#historia">Sobre Lucca</a><a href="/#trajetoria">Trajetória</a><a href="/site-cinematografico/">Apresentações</a><a href="/#noticias">Novidades</a><a href="/#apoiar">Princeton 2027</a></nav></div></footer>
 <a class="floating-support" href="/#apoiar" aria-label="Ir para a área de apoio ao Lucca"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Apoiar Lucca</span></a>
 </body>
 </html>

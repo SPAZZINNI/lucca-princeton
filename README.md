@@ -101,3 +101,7 @@ A edição atual preserva o início integral da banderola e reúne sete passagen
 
 ### Correção de identificação — Um mergulho no Oceano
 A família corrigiu o ano do registro V11 (camisa branca e calça azul) para 2026 e informou o título Um mergulho no Oceano. O evento foi transferido da trajetória de 2025 para 2026, e os destaques e a galeria foram atualizados. O vídeo de dois minutos e sua capa estão na pasta de 2026, com nomes correspondentes ao espetáculo. A antiga âncora foi preservada como compatibilidade dentro do evento de 2026. As demais apresentações de Ballet contemporâneo não foram reclassificadas.
+
+
+### Área de novidades restaurada na prévia
+A seção #noticias voltou à página principal, com acesso pelo menu e pelo rodapé das duas páginas. O formulário #cadastro apresenta nome, e-mail, WhatsApp opcional e interesse em receber atualizações, mantendo a identidade artística do site. Os campos e o envio estão desativados enquanto a família informa os canais e o destino da lista. Não há armazenamento local de contatos, coleta por parâmetros de URL ou confirmação fictícia de inscrição. A integração com um serviço de recebimento/envio permanece pendente; não houve publicação no Vercel.
