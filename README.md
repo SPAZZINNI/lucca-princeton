@@ -97,3 +97,7 @@ A edição atual substitui a montagem fragmentada por três blocos contínuos, s
 
 ### Em cena — fusão das edições
 A edição atual preserva o início integral da banderola e reúne sete passagens dos cinco originais. Branca de Neve permanece no meio, em duas sequências; Don Quixote inclui solo, giros, trabalho em dupla e elenco. Os intervalos são: VID_20261129_153845 00:00–01:10.899; VID_20261129_154541 01:01–01:38.500 e 01:58–02:11.500; VID_20251221_155917 00:27–00:49.700 e 01:05–01:42; VID_20261129_154853 00:38–01:14; VID_20261129_155511 00:05–00:29. Os cortes privilegiam preparações e finalizações das frases escolhidas, sem alteração de velocidade. Seis transições de 0,25 segundo em imagem e som unem os trechos; a duração fica aproximadamente em quatro minutos. Apenas prévia local.
+
+
+### Correção de identificação — Um mergulho no Oceano
+A família corrigiu o ano do registro V11 (camisa branca e calça azul) para 2026 e informou o título Um mergulho no Oceano. O evento foi transferido da trajetória de 2025 para 2026, e os destaques e a galeria foram atualizados. O vídeo de dois minutos e sua capa estão na pasta de 2026, com nomes correspondentes ao espetáculo. A antiga âncora foi preservada como compatibilidade dentro do evento de 2026. As demais apresentações de Ballet contemporâneo não foram reclassificadas.
