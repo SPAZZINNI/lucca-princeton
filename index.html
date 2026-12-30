@@ -15,6 +15,7 @@
 <script src="/site.js" defer></script>
 <script src="/portfolio.js" defer></script>
 <script src="/opening.js" defer></script>
+<script src="/opening-film.js" defer></script>
 <script src="/gallery.js" defer></script>
 <script src="/trajectory.js" defer></script>
 <link rel="stylesheet" href="/art-direction.css">
@@ -43,7 +44,12 @@
     </div><a class="opening-next" href="#em-cena">Em cena <span aria-hidden="true">↓</span></a></div>
   </section>
   <section class="featured-section" id="em-cena" aria-labelledby="featuredTitle" tabindex="-1"><div class="wrap">
-    <div class="section-heading"><p class="section-label">Palco e criação</p><h2 id="featuredTitle">Em cena</h2><p>Três encontros com o repertório de Lucca.</p></div>
+    <div class="section-heading"><p class="section-label">Palco e criação</p><h2 id="featuredTitle">Em cena</h2><p>O filme de abertura e encontros com o repertório de Lucca.</p></div>
+    <figure class="featured-film opening-film">
+      <video id="openingFilm" controls playsinline preload="metadata" src="/site-cinematografico/media/filme-abertura.mp4" poster="/site-cinematografico/media/poster-abertura.jpg" aria-label="Lucca em Movimento · Filme de abertura completo">Seu navegador não suporta vídeo.</video>
+      <div class="opening-film-controls" hidden><button type="button" id="openingFilmToggle">Reproduzir filme</button><input id="openingFilmSeek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Posição no filme de abertura"><span id="openingFilmTime" aria-live="off">0:00</span><button type="button" id="openingFilmFullscreen">Tela cheia</button></div>
+      <figcaption><h3>Lucca em Movimento</h3><p>Filme de abertura completo.</p></figcaption>
+    </figure>
     <div class="featured-grid">
       <figure class="featured-film home-stage" id="galeria">
         <video id="portfolioVideo" controls playsinline preload="metadata" src="/media/trajectory/2025/bale-contemporaneo-2025-solo-2min.mp4" poster="/media/trajectory/2025/contemporaneo-2025-destaque-capa.jpg" aria-label="Ballet contemporâneo, Lucca em destaque, 2 minutos, 2025">Seu navegador não suporta vídeo.</video>
