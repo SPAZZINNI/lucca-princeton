@@ -17,6 +17,7 @@
 <script src="/opening.js" defer></script>
 <script src="/opening-film.js" defer></script>
 <script src="/gallery.js" defer></script>
+<script src="/news-signup.js" defer></script>
 <script src="/trajectory.js" defer></script>
 <link rel="stylesheet" href="/art-direction.css">
 <link rel="stylesheet" href="/floating-support.css">
@@ -227,14 +228,20 @@
   </section>
 
     <section class="news-signup" id="noticias" aria-labelledby="newsTitle" tabindex="-1"><div class="wrap news-signup-grid">
-    <div class="news-signup-copy"><p class="section-label">Continue acompanhando</p><h2 id="newsTitle">Os próximos<br>movimentos.</h2><p>Notícias, novidades, shows e apresentações de Lucca. Um convite para acompanhar cada novo capítulo dessa trajetória.</p><p class="news-signup-note">Escolha como quer acompanhar Lucca quando o cadastro estiver disponível.</p></div>
-    <form class="news-signup-form" id="cadastro" aria-label="Cadastro para receber novidades de Lucca" aria-describedby="signupAvailability">
+    <div class="news-signup-copy"><p class="section-label">Continue acompanhando</p><h2 id="newsTitle">Os próximos<br>movimentos.</h2><p>Notícias, novidades, shows e apresentações de Lucca. Um convite para acompanhar cada novo capítulo dessa trajetória.</p><p class="news-signup-note">Escolha e-mail, WhatsApp ou os dois. Usamos seu e-mail para confirmar o cadastro.</p></div>
+    <form class="news-signup-form" id="cadastro" action="/api/subscribe" method="post" aria-label="Cadastro para receber novidades de Lucca" aria-describedby="signupAvailability signupPrivacy">
       <h3>Receba novidades de Lucca</h3>
-      <label for="signupName">Nome</label><input disabled id="signupName" name="name" autocomplete="given-name" maxlength="100" placeholder="Como podemos chamar você?">
-      <label for="signupEmail">E-mail</label><input disabled id="signupEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="voce@exemplo.com">
-      <label for="signupPhone">WhatsApp <span>(opcional)</span></label><input disabled id="signupPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="DDD + número">
-      <label class="news-consent"><input disabled type="checkbox" name="consent"><span>Quero receber notícias, novidades e informações sobre as apresentações de Lucca.</span></label>
-      <button class="btn" type="button" disabled>Cadastro em preparação</button><p id="signupAvailability" class="news-signup-note" role="status">O cadastro será ativado assim que o canal de envio estiver conectado. Nenhum dado é enviado nesta prévia.</p>
+      <label for="signupName">Nome</label><input disabled id="signupName" name="name" autocomplete="given-name" required minlength="2" maxlength="100" placeholder="Como podemos chamar você?">
+      <label for="signupEmail">E-mail para confirmação</label><input disabled id="signupEmail" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="voce@exemplo.com">
+      <fieldset class="news-channels"><legend>Quero receber novidades por:</legend>
+        <label class="news-consent"><input disabled id="signupEmailConsent" type="checkbox" name="emailConsent"><span>E-mail</span></label>
+        <label class="news-consent"><input disabled id="signupWhatsappConsent" type="checkbox" name="whatsappConsent"><span>WhatsApp</span></label>
+      </fieldset>
+      <label for="signupPhone">WhatsApp <span>(se escolher esse canal)</span></label><input disabled id="signupPhone" name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="DDD + número ou +código do país">
+      <div class="signup-honeypot" aria-hidden="true"><label for="signupWebsite">Deixe vazio</label><input id="signupWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+      <p id="signupPrivacy" class="news-signup-note">Seu nome e contatos serão usados pela família de Lucca para enviar as novidades que você escolher. O cadastro é gerenciado pela Brevo. Você poderá cancelar o recebimento pelos canais indicados nas mensagens.</p>
+      <button class="btn" type="submit" disabled>Cadastro em preparação</button><p id="signupAvailability" class="news-signup-note" role="status" aria-live="polite">Verificando disponibilidade do cadastro…</p>
+      <noscript><p class="news-signup-note">Ative o JavaScript para verificar a disponibilidade e enviar seu cadastro.</p></noscript>
     </form>
   </div></section>
 <section class="princeton-section" id="apoiar" aria-labelledby="princetonTitle" tabindex="-1">
