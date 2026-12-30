@@ -29,9 +29,11 @@
   });
   document.addEventListener('click', event => {
     if (!header.contains(event.target)) closeMenu();
-    const link = event.target.closest('a[href^="#"]');
+    const link = event.target.closest('a[href]');
     if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const target = document.getElementById(link.hash.slice(1));
+    const destination = new URL(link.href, location.href);
+    if (destination.origin !== location.origin || destination.pathname !== location.pathname) { closeMenu(); return; }
+    const target = document.getElementById(destination.hash.slice(1));
     if (!target) return;
     closeMenu();
     if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');

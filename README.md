@@ -81,3 +81,7 @@ A edição anterior de 48 segundos, substituída pela versão de dois minutos de
 
 ### V11 — versão contínua de dois minutos
 A pedido da família, a edição atual mantém os 120 segundos contínuos de 07:24 a 09:24 do original, incluindo a entrada, as sequências à frente e o retorno ao conjunto. Não há cortes internos, alteração de velocidade ou interrupção do solo. As aproximações anteriores foram mantidas nas mesmas posições da gravação, com transições suaves para planos mais abertos nos saltos e nas inversões. O áudio é contínuo do mesmo intervalo da apresentação, com pequenos fades apenas nas extremidades. A capa já publicada permanece, e as capturas de referência continuam fora do repositório.
+
+
+### Prévia artística unificada — aguardando avaliação
+Alterações apenas locais, sem publicação no Vercel: abertura cinematográfica Lucca em Movimento na entrada; navegação, tipografia, cores e rodapé compartilhados; vídeos em composição editorial e fotografias com ampliação em galeria; V11 de dois minutos incluído na entrada, na trajetória de 2025 e na seleção de apresentações. Termos visíveis padronizados para Ballet e Ballet contemporâneo. A denominação da escola segue o texto solicitado pela família: Escola de Dança de São Paulo, vinculada à Fundação Teatro de São Paulo. A nova capa do contemporâneo é um quadro do próprio vídeo autorizado, não uma das capturas de referência. A publicação depende da avaliação desta prévia pelo usuário.
