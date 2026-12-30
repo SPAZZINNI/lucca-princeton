@@ -46,3 +46,28 @@ O painel permite criar e editar notícias, agenda e novos registros de apresenta
 - Administrador: lucca.cardoso.arte@gmail.com.
 - Remetente WhatsApp Business pretendido: +55 11 95292-8853. A propriedade e a elegibilidade precisam ser confirmadas no fluxo Meta/Brevo. Não migrar/desconectar o número sem confirmação explícita.
 - A criação da chave Brevo ainda não foi confirmada. Não solicitar a chave pelo chat.
+
+## Configuração real — projeto criado
+- Projeto `matbebiqcapwcrbrphfl`, organização Lucca Cardoso Arte, plano gratuito, região us-east-2.
+- Migração 001 aplicada com sucesso pelo SQL Editor. Teste transacional com rollback: visitante viu 1 registro publicado e 0 rascunhos; os registros de teste não foram mantidos.
+- Consultas REST com chave publicável: conteúdo publicado HTTP 200 com 0 registros; lista de administradores e gravação anônima recusadas (HTTP 401).
+- Cadastro público de usuários e login anônimo desativados; confirmação de e-mail mantida.
+- URL do site de autenticação: https://lucca-princeton.vercel.app. Retornos exatos autorizados: https://lucca-princeton.vercel.app/admin/ e http://127.0.0.1:8766/admin/.
+- A família confirmou o envio de convite e a concessão administrativa no chat. Convite solicitado para lucca.cardoso.arte@gmail.com; conta criada com UUID cdb69fdf-764f-45cf-908c-20a3ef70c5a2 e associação a admin_members conferida no banco.
+- A entrega do convite e a entrada real no painel ainda precisam ser verificadas. O painel segue apenas local e não foi publicado no Vercel.
+- A conexão publicável foi salva em .env.local ignorado pelo Git. Nenhuma chave secret/service_role foi usada.
+
+## Continuação da configuração real
+- Teste transacional do papel authenticated com o UUID do administrador: inserção de rascunho permitida e leitura confirmada. Rollback executado.
+- Teste transacional de papel authenticated sem associação administrativa: escrita recusada por RLS e nenhum rascunho visível. Rollback executado.
+- A Brevo adicionou Lucca em Movimento <lucca.cardoso.arte@gmail.com> e enviou o código de verificação. Verificação ainda pendente do código da família.
+- O botão de campanha WhatsApp desta conta exigiu upgrade. Na página de planos, a opção Professional que inclui WhatsApp foi exibida a partir de R$ 2.710/mês. Nenhuma assinatura ou crédito foi contratado. A família foi consultada sobre prosseguir com WhatsApp separado ou deixar pendente.
+- `/__setup` existe apenas no servidor local, vinculado a 127.0.0.1. Permite à família salvar a chave Brevo em .env.local sem transmiti-la pelo chat. A página exige origem local e nonce, limita o corpo, não mostra a chave e não envia mensagens. Não é incluída na publicação.
+
+## Estado ao encerrar esta etapa
+- Remetente lucca.cardoso.arte@gmail.com confirmado como Verificado na interface Brevo.
+- A família decidiu deixar o WhatsApp para depois. Não habilitar esse canal nem contratar plano/créditos.
+- A chave Brevo Site Lucca - cadastro foi apenas preparada na interface, com acesso restrito: E-mails transacionais Todos, contato Todos, Conta Lidas; demais recursos Nenhum. A criação não foi executada pelo assistente; depende da família.
+- A prévia do admin foi recarregada com a conexão real e mostrou o botão de solicitar link habilitado. O teste de entrada interativa ainda está pendente. Nenhum segundo e-mail de login foi enviado pelo assistente.
+- A família autorizou a verificação do remetente e um único cadastro de teste por e-mail. O cadastro de teste ainda não foi enviado. Continua necessário configurar a confirmação DOI e Turnstile antes de abrir inscrições em produção.
+- Nenhuma alteração desta etapa foi enviada ao Vercel. A última produção continua na revisão de segurança anterior.

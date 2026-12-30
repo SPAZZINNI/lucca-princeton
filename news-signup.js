@@ -29,7 +29,7 @@
     fields.forEach(field => { field.disabled = false; });
     whatsappChannel.disabled = !config.whatsapp;
     button.disabled = false; button.textContent = 'Quero acompanhar Lucca';
-    status.textContent = config.whatsapp ? 'Confirme o pedido no seu e-mail para concluir o cadastro nos canais escolhidos.' : 'O cadastro por e-mail está disponível. O canal de WhatsApp será ativado em breve.';
+    status.textContent = config.whatsapp ? 'Confirme o pedido no seu e-mail para concluir o cadastro nos canais escolhidos.' : 'O cadastro por e-mail está disponível. O canal de WhatsApp não está disponível no momento.';
     updatePhone();
   }).catch(() => { status.textContent = 'Estamos finalizando a ativação do cadastro. Nenhum dado é enviado enquanto esta mensagem estiver visível.'; });
   form.addEventListener('submit', async event => {
