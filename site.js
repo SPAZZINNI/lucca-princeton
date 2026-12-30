@@ -44,6 +44,31 @@
     document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant', block: 'start' });
   });
 
+  const floatingSupport = document.querySelector('.floating-support');
+  if (floatingSupport) {
+    let pending = false;
+    const placeSupport = () => {
+      pending = false;
+      const box = floatingSupport.getBoundingClientRect();
+      const inset = innerWidth <= 600 ? 14 : 20;
+      const bottomArea = { left: box.left, right: box.right, top: innerHeight - inset - box.height, bottom: innerHeight - inset };
+      const intersects = node => {
+        const rect = node.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 0 && rect.left < bottomArea.right && rect.right > bottomArea.left && rect.top < bottomArea.bottom && rect.bottom > bottomArea.top;
+      };
+      floatingSupport.classList.toggle('is-raised', Array.from(document.querySelectorAll('video, .opening-film-controls')).some(intersects));
+    };
+    const schedulePlacement = () => {
+      if (!pending) { pending = true; requestAnimationFrame(placeSupport); }
+    };
+    addEventListener('scroll', schedulePlacement, { passive: true });
+    addEventListener('resize', schedulePlacement);
+    addEventListener('hashchange', schedulePlacement);
+    addEventListener('load', schedulePlacement);
+    if ('ResizeObserver' in window) new ResizeObserver(schedulePlacement).observe(document.body);
+    schedulePlacement();
+  }
+
   const copyPix = document.getElementById('copyPix');
   if (copyPix) {
     copyPix.hidden = false;
