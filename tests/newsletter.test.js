@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { makeHandler, normalizePhone } = require('../lib/newsletter');
-const env = { SITE_URL: 'https://lucca.example', BREVO_API_KEY: 'test-key', BREVO_LIST_ID: '11', BREVO_DOI_TEMPLATE_ID: '22', BREVO_WHATSAPP_READY: 'true', NODE_ENV: 'production' };
+const env = { SITE_URL: 'https://lucca.example', BREVO_API_KEY: 'test-key', BREVO_LIST_ID: '11', BREVO_DOI_TEMPLATE_ID: '22', BREVO_WHATSAPP_READY: 'true', NODE_ENV: 'test' };
 const valid = { name: 'Pessoa de teste', email: ' Pessoa@example.com ', phone: '(11) 99999-9999', emailConsent: true, whatsappConsent: true };
 async function call(handler, body = valid, overrides = {}) {
   const req = { method: 'POST', headers: { origin: env.SITE_URL, 'content-type': 'application/json', 'x-forwarded-for': '192.0.2.1' }, body, ...overrides };
@@ -53,4 +53,31 @@ test('normalizes Brazilian and explicit international phone numbers', () => {
   assert.equal(normalizePhone('11 99999-9999'), '+5511999999999');
   assert.equal(normalizePhone('+44 7700 900123'), '+447700900123');
   assert.equal(normalizePhone('abc+5511999999999'), null);
+});
+const production = { ...env, NODE_ENV: 'production', TURNSTILE_SITE_KEY: 'public-test-key', TURNSTILE_SECRET_KEY: 'private-test-secret' };
+test('production signup stays closed without antirrobot configuration', async () => {
+  const handler = makeHandler({ env: { ...env, NODE_ENV: 'production' } });
+  assert.equal((await call(handler)).code, 503);
+  assert.deepEqual((await call(handler, undefined, {method:'GET'})).data, {enabled:false,whatsapp:false});
+});
+test('production verifies challenge success, hostname and action before Brevo', async () => {
+  for (const outcome of [{success:false}, {success:true,hostname:'other.example',action:'newsletter'}, {success:true,hostname:'lucca.example',action:'other'}, {success:true,hostname:'lucca.example',action:'newsletter'}]) {
+    let sends=0;
+    const handler=makeHandler({env:production,fetchImpl:async (url,options)=>{
+      if (url.includes('siteverify')) { assert.equal(JSON.parse(options.body).secret,production.TURNSTILE_SECRET_KEY); return {ok:true,json:async()=>outcome}; }
+      sends++;return {ok:true};
+    }});
+    assert.equal((await call(handler)).code,400);
+    const result=await call(handler,{...valid,challengeToken:'single-use-token'});
+    const allowed=outcome.success && outcome.hostname==='lucca.example' && outcome.action==='newsletter';
+    assert.equal(result.code,allowed?202:400);assert.equal(sends,allowed?1:0);
+    const status=await call(handler,undefined,{method:'GET'});
+    assert.equal(status.data.challengeSiteKey,production.TURNSTILE_SITE_KEY);
+    assert.ok(!JSON.stringify(status).includes(production.TURNSTILE_SECRET_KEY));
+  }
+});
+test('verification outage never forwards a signup',async()=>{
+  const handler=makeHandler({env:production,fetchImpl:async()=>{throw new Error('private-test-secret');}});
+  const result=await call(handler,{...valid,challengeToken:'single-use-token'});
+  assert.equal(result.code,503);assert.ok(!JSON.stringify(result).includes('private-test-secret'));
 });
