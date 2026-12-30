@@ -4,7 +4,7 @@ const path=require('node:path');
 const {randomBytes,timingSafeEqual}=require('node:crypto');
 function createLocalSetup({envFile=path.resolve(__dirname,'../.env.local'),nonce=randomBytes(32).toString('hex')}={}) {
  return async function setup(req,res){
-  const send=(status,text)=>{res.statusCode=status;res.setHeader('Content-Type','text/html; charset=utf-8');res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Frame-Options','DENY');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");res.end(text);};
+  const send=(status,text)=>{res.statusCode=status;res.setHeader('Content-Type','text/html; charset=utf-8');res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Frame-Options','DENY');res.setHeader('Referrer-Policy','same-origin');res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");res.end(text);};
   const host=req.headers.host || '';
   if(!/^(127\.0\.0\.1|localhost):\d+$/.test(host))return send(403,'Acesso permitido somente na prévia local.');
   if(req.method==='GET')return send(200,`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Configuração local | Lucca</title><link rel="stylesheet" href="/admin/styles.css"></head><body><main><section id="login"><p class="eyebrow">Somente neste computador</p><h1>Conectar a Brevo.</h1><p>Cole aqui a chave que você criou na Brevo. Ela será salva apenas no arquivo local de configuração, fora do Git. Não envie a chave pelo chat.</p><form action="/__setup" method="post" autocomplete="off"><input type="hidden" name="nonce" value="${nonce}"><label for="key">Chave API Brevo</label><input id="key" name="key" type="password" required minlength="32" maxlength="512" autocomplete="off" spellcheck="false"><button type="submit">Salvar chave neste computador</button></form><p>Nenhum e-mail ou WhatsApp será enviado por esta página.</p><a href="/admin/">Voltar ao painel</a></section></main></body></html>`);
@@ -14,7 +14,7 @@ function createLocalSetup({envFile=path.resolve(__dirname,'../.env.local'),nonce
   try{let raw='';for await(const chunk of req){raw+=chunk;if(Buffer.byteLength(raw)>2048)throw new Error();}body=new URLSearchParams(raw);}catch{return send(400,'Não foi possível ler a configuração.');}
   const received=body.get('nonce') || '';
   if(Buffer.byteLength(received)!==Buffer.byteLength(nonce) || !timingSafeEqual(Buffer.from(received),Buffer.from(nonce)))return send(403,'Sessão inválida. Reabra a configuração local.');
-  const key=body.get('key') || '';
+  const key=(body.get('key') || '').trim();
   if(!/^[A-Za-z0-9_-]{32,512}$/.test(key))return send(400,'Confira a chave copiada da Brevo e tente novamente.');
   try{
    let text=fs.existsSync(envFile)?fs.readFileSync(envFile,'utf8'):'';

@@ -71,3 +71,6 @@ O painel permite criar e editar notícias, agenda e novos registros de apresenta
 - A prévia do admin foi recarregada com a conexão real e mostrou o botão de solicitar link habilitado. O teste de entrada interativa ainda está pendente. Nenhum segundo e-mail de login foi enviado pelo assistente.
 - A família autorizou a verificação do remetente e um único cadastro de teste por e-mail. O cadastro de teste ainda não foi enviado. Continua necessário configurar a confirmação DOI e Turnstile antes de abrir inscrições em produção.
 - Nenhuma alteração desta etapa foi enviada ao Vercel. A última produção continua na revisão de segurança anterior.
+
+## Correção do formulário local
+O erro Pedido inválido foi reproduzido no navegador com uma chave fictícia e um arquivo de teste isolado. A política Referrer-Policy no-referrer fazia o navegador enviar Origin: null em navegação POST, recusada pelo controle de origem. A página local agora usa same-origin, mantendo a exigência de origem local exata e nonce. O teste de navegador posterior salvou apenas a chave fictícia no arquivo temporário e confirmou a origem local correta. Os 16 testes automatizados passaram. A chave real da família ainda não foi salva ou validada na Brevo.

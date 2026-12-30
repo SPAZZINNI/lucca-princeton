@@ -6,6 +6,7 @@ test('local secret intake rejects non-local hosts, cross-origin posts and invali
  const handler=createLocalSetup({nonce:'a'.repeat(64)});
  assert.equal((await call(handler,{host:'evil.example'})).code,403);
  assert.equal((await call(handler,{method:'POST',origin:'https://evil.example'})).code,403);
+ assert.equal((await call(handler,{method:'POST',origin:'null'})).code,403);
  assert.equal((await call(handler,{method:'POST',body:'nonce=incorrect'})).code,403);
  assert.equal((await call(handler,{method:'POST',body:'nonce='+encodeURIComponent('é'.repeat(64))})).code,403);
 });
@@ -18,5 +19,6 @@ test('local key stays in ignored configuration and is never echoed in responses'
   assert.equal(result.code,200);assert.ok(!result.html.includes(key));assert.equal(result.headers['Cache-Control'],'no-store');
   const saved=fs.readFileSync(file,'utf8');assert.ok(saved.includes('BREVO_API_KEY='+key));assert.ok(saved.includes('SITE_URL=https://example.com'));
   const page=await call(handler);assert.ok(!page.html.includes(key));assert.match(page.headers['Content-Security-Policy'],/frame-ancestors 'none'/);
+  assert.equal(page.headers['Referrer-Policy'],'same-origin');
  }finally{fs.unlinkSync(file);fs.rmdirSync(dir);}
 });
