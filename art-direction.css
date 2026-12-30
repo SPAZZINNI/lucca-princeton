@@ -71,3 +71,5 @@ footer{background:#060d16;padding:46px 0;border-color:var(--line)}.footer-conten
 @media(max-width:800px){.contact-grid{grid-template-columns:1fr;gap:32px}.contact-section{padding:62px 0}}
 
 .signup-confirmation{padding:100px 0;max-width:680px}
+
+.content-feed{padding-block:50px}.content-feed-entry{max-width:860px;border-top:1px solid var(--line);padding-block:28px}.content-feed-entry h3{font:30px Georgia,serif}.content-feed-body{white-space:pre-line;overflow-wrap:anywhere}.content-feed-meta{color:var(--mute);font-size:14px}.content-feed-entry video,.content-feed-entry img{display:block;width:100%;height:auto;max-height:70svh;object-fit:contain;background:#03070c;margin-top:24px}

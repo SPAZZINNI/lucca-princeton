@@ -5,15 +5,21 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 if (fs.existsSync(path.join(root, '.env.local'))) process.loadEnvFile(path.join(root, '.env.local'));
 const subscribe = require('../api/subscribe');
+const content = require('../api/content');
 const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.mp4': 'video/mp4', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.ico': 'image/x-icon' };
 http.createServer(async (req, res) => {
   const fail = code => { res.statusCode = code; res.end(); };
   try {
     const url = new URL(req.url, 'http://localhost');
     if (url.pathname === '/api/subscribe') return await subscribe(req, res);
+    if (url.pathname === '/api/content') return await content(req, res);
+    if (['/admin/app.js','/admin/media.json'].includes(url.pathname)) {
+      res.setHeader('Content-Type',url.pathname.endsWith('.json')?'application/json':'application/javascript');
+      return fs.createReadStream(path.join(root,'public',url.pathname)).on('error',()=>fail(404)).pipe(res);
+    }
     if (!['GET', 'HEAD'].includes(req.method)) return fail(405);
     const pathname = decodeURIComponent(url.pathname);
-    if (pathname.split('/').some(part => part.startsWith('.') || ['api', 'lib', 'scripts', 'tests', 'node_modules'].includes(part))) return fail(404);
+    if (pathname.split('/').some(part => part.startsWith('.') || ['api', 'lib', 'scripts', 'tests', 'node_modules', 'migrations'].includes(part))) return fail(404);
     let file = path.resolve(root, '.' + pathname);
     if (file !== root && !file.startsWith(root + path.sep)) return fail(404);
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
