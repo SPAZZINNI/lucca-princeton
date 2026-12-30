@@ -109,3 +109,10 @@ O erro Pedido inválido foi reproduzido no navegador com uma chave fictícia e u
 - Contato de teste consultado na Brevo: HTTP 200, presente na lista Novidades de Lucca, emailBlacklisted false, após clique de confirmação registrado.
 - Login, criação, edição, arquivamento e confirmação de cadastro verificados. Falta revisão/autorização final de publicação; checar Turnstile real e endpoints na produção após deploy.
 - Limitação do painel nesta versão: permite novos registros de notícias, agenda e apresentações com mídia já publicada; não edita automaticamente o acervo estático anterior e não faz upload de arquivos.
+
+## Publicação autorizada e validação real — 30/12/2026
+- Família autorizou publicação e validação final. HEAD b8fcffe enviado para main; Vercel deployment piHCsfqZy5FFwgUoTDqsiGssSPXY pronto, produção ativa.
+- HTTPS raiz/admin e endpoints 200. Subscribe enabled true, WhatsApp false, challengeSiteKey configurada. Arquivos .env.local e lib/newsletter.js recusados com 404. Consulta admin anônima 401.
+- No formulário real do domínio: Turnstile gerou resposta, submissão por interface mostrou Pedido recebido; evento Brevo delivered às 18:50:02 -03:00. Nenhum token ou chave privada incluído no repositório.
+- Um POST negativo sem token adicional foi bloqueado pela revisão automática por risco de duplicação; não executado. Consulta posterior de entrega foi somente GET. Testes unitários da verificação sem token já passaram antes da publicação.
+- Família reportou bloqueio RAV Network Protection do domínio raiz no Chrome. Causa/classificação não confirmada; não desativar nem contornar proteção. Verificações funcionais e cabeçalhos não equivalem a diagnóstico completo de malware/reputação. Revisão do domínio deve ser solicitada ao fornecedor ReasonLabs.
