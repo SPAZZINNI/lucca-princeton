@@ -93,3 +93,7 @@ Os oito registros de apresentação anteriormente sem faixa sonora receberam o �
 
 ### Em cena — movimentos completos
 A edição atual substitui a montagem fragmentada por três blocos contínuos, sem cortes internos: VID_20261129_153845 de 00:00 ao fim (cerca de 1min11s), VID_20261129_154541 de 01:01 a 02:38 e VID_20251221_155917 de 00:27 a 01:42. O primeiro bloco preserva integralmente a sequência da banderola, os giros e a finalização. Os demais blocos mantêm a preparação, as sequências solo e as saídas, priorizando Lucca. Apenas duas transições de imagem e áudio de 0,25 segundo unem os blocos; não há alteração de velocidade ou aproximação digital. O áudio vem do mesmo intervalo de cada original, com ajustes de nível. A duração passa para aproximadamente 4min02s. A abertura decorativa permanece silenciada e a alteração continua apenas na prévia local.
+
+
+### Em cena — fusão das edições
+A edição atual preserva o início integral da banderola e reúne sete passagens dos cinco originais. Branca de Neve permanece no meio, em duas sequências; Don Quixote inclui solo, giros, trabalho em dupla e elenco. Os intervalos são: VID_20261129_153845 00:00–01:10.899; VID_20261129_154541 01:01–01:38.500 e 01:58–02:11.500; VID_20251221_155917 00:27–00:49.700 e 01:05–01:42; VID_20261129_154853 00:38–01:14; VID_20261129_155511 00:05–00:29. Os cortes privilegiam preparações e finalizações das frases escolhidas, sem alteração de velocidade. Seis transições de 0,25 segundo em imagem e som unem os trechos; a duração fica aproximadamente em quatro minutos. Apenas prévia local.
