@@ -101,3 +101,11 @@ O erro Pedido inválido foi reproduzido no navegador com uma chave fictícia e u
 - Novo pedido de login aceito na prévia. Brevo registrou Your sign-in link como delivered às 18:40:17 -03:00 de 30/12/2026 para o administrador correto.
 - Entrada interativa no painel ainda depende da família abrir o link na mesma aba que fez a solicitação, porque o fluxo PKCE guarda o verificador na sessionStorage. Não reenviar automaticamente.
 - Nenhuma publicação feita nesta etapa.
+
+## Painel autenticado e cadastro confirmado
+- Família concluiu login na mesma aba da prévia; workspace administrativo e botão Sair visíveis.
+- Pela interface real: criado rascunho técnico, editado título e arquivado com sucesso. Nenhum conteúdo de teste foi publicado; registro permanece arquivado para auditoria.
+- Consulta anônima ao feed publicado retornou HTTP 200 e zero registros; teste privado não aparece.
+- Contato de teste consultado na Brevo: HTTP 200, presente na lista Novidades de Lucca, emailBlacklisted false, após clique de confirmação registrado.
+- Login, criação, edição, arquivamento e confirmação de cadastro verificados. Falta revisão/autorização final de publicação; checar Turnstile real e endpoints na produção após deploy.
+- Limitação do painel nesta versão: permite novos registros de notícias, agenda e apresentações com mídia já publicada; não edita automaticamente o acervo estático anterior e não faz upload de arquivos.
