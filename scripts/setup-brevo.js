@@ -39,8 +39,8 @@ async function main() {
     let folder = folders.find(f => f.name === 'Lucca em Movimento');
     if (!folder) folder = await api('/contacts/folders', 'POST', { name: 'Lucca em Movimento' });
     const { lists = [] } = await api('/contacts/folders/' + folder.id + '/lists?limit=50&offset=0');
-    let list = lists.find(l => l.name === 'Novidades de Lucca');
-    if (!list) list = await api('/contacts/lists', 'POST', { name: 'Novidades de Lucca', folderId: folder.id });
+    let list = lists.find(l => l.name === 'Novidades do Lucca' || l.name === 'Novidades de Lucca');
+    if (!list) list = await api('/contacts/lists', 'POST', { name: 'Novidades do Lucca', folderId: folder.id });
     writeSetting('BREVO_LIST_ID', list.id);
     if (!process.env.BREVO_DOI_TEMPLATE_ID) {
       const senderEmail = process.env.BREVO_SENDER_EMAIL;
@@ -50,7 +50,7 @@ async function main() {
       if (!template) template = await api('/smtp/templates', 'POST', {
         templateName: 'Lucca - confirmar cadastro', subject: 'Confirme seu cadastro para acompanhar Lucca',
         sender: { name: 'Lucca em Movimento', email: senderEmail }, replyTo: senderEmail, isActive: true, tag: 'optin',
-        htmlContent: '<!doctype html><html lang="pt-BR"><body style="margin:0;background:#0c1622;color:#f4ecdf;font-family:Arial,sans-serif"><div style="max-width:560px;margin:40px auto;padding:32px"><h1 style="font-family:Georgia,serif">Lucca em Movimento</h1><p>Você solicitou receber notícias, novidades e informações sobre as apresentações de Lucca nos canais que escolheu.</p><p>Confirme que foi você:</p><p><a href="{{ params.DOIurl }}" style="display:inline-block;padding:16px 22px;background:#d8b77c;color:#081222;text-decoration:none">Confirmar meu cadastro</a></p><p>Se você não fez esse pedido, ignore esta mensagem. O cadastro não será confirmado.</p><p>Até o próximo palco,<br>Família de Lucca</p></div></body></html>'
+        htmlContent: '<!doctype html><html lang="pt-BR"><body style="margin:0;background:#0c1622;color:#f4ecdf;font-family:Arial,sans-serif"><div style="max-width:560px;margin:40px auto;padding:32px"><h1 style="font-family:Georgia,serif">Lucca em Movimento</h1><p>Você solicitou receber notícias, novidades e informações sobre as apresentações do Lucca nos canais que escolheu.</p><p>Confirme que foi você:</p><p><a href="{{ params.DOIurl }}" style="display:inline-block;padding:16px 22px;background:#d8b77c;color:#081222;text-decoration:none">Confirmar meu cadastro</a></p><p>Se você não fez esse pedido, ignore esta mensagem. O cadastro não será confirmado.</p><p>Até o próximo palco,<br>Família do Lucca</p></div></body></html>'
       });
       process.env.BREVO_DOI_TEMPLATE_ID = String(template.id);
     }
